@@ -1,0 +1,300 @@
+<div class="browse-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1>{{ 'FARMER.BROWSE_LANDS' | translate }}</h1>
+      <p>{{ 'FARMER.BROWSE_SUBTITLE' | translate }}</p>
+    </div>
+    <div class="results-info">
+      <mat-icon>landscape</mat-icon>
+      <span>{{ filteredLands.length }} {{ 'LAND.LANDS' | translate }}</span>
+    </div>
+  </div>
+
+  <div class="browse-content">
+    <!-- Filters Sidebar -->
+    <aside class="filters-sidebar">
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>filter_list</mat-icon>
+            {{ 'COMMON.FILTER' | translate }}
+          </mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+          <form [formGroup]="filterForm">
+            <!-- Search -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'COMMON.SEARCH' | translate }}</mat-label>
+              <input matInput formControlName="searchTerm" 
+                     [placeholder]="'LAND.SEARCH_PLACEHOLDER' | translate">
+              <mat-icon matPrefix>search</mat-icon>
+            </mat-form-field>
+
+            <mat-divider></mat-divider>
+
+            <!-- Location -->
+            <mat-expansion-panel class="filter-panel" expanded>
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <mat-icon>place</mat-icon>
+                  {{ 'LAND.LOCATION' | translate }}
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>{{ 'LAND.GOVERNORATE' | translate }}</mat-label>
+                <mat-select formControlName="governorate">
+                  <mat-option value="">{{ 'COMMON.ALL' | translate }}</mat-option>
+                  <mat-option *ngFor="let gov of governorates" [value]="gov.id">
+                    {{ gov.name | localize }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline" class="full-width" *ngIf="selectedGovernorate">
+                <mat-label>{{ 'LAND.CITY' | translate }}</mat-label>
+                <mat-select formControlName="city">
+                  <mat-option value="">{{ 'COMMON.ALL' | translate }}</mat-option>
+                  <mat-option *ngFor="let city of getCities()" [value]="city.id">
+                    {{ city.name | localize }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </mat-expansion-panel>
+
+            <!-- Area -->
+            <mat-expansion-panel class="filter-panel">
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <mat-icon>straighten</mat-icon>
+                  {{ 'LAND.AREA' | translate }}
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              
+              <div class="range-inputs">
+                <mat-form-field appearance="outline">
+                  <mat-label>{{ 'LAND.MIN_AREA' | translate }}</mat-label>
+                  <input matInput type="number" formControlName="minArea">
+                  <span matSuffix>{{ 'LAND.DONUM' | translate }}</span>
+                </mat-form-field>
+                
+                <span class="range-separator">-</span>
+                
+                <mat-form-field appearance="outline">
+                  <mat-label>{{ 'LAND.MAX_AREA' | translate }}</mat-label>
+                  <input matInput type="number" formControlName="maxArea">
+                  <span matSuffix>{{ 'LAND.DONUM' | translate }}</span>
+                </mat-form-field>
+              </div>
+            </mat-expansion-panel>
+
+            <!-- Price -->
+            <mat-expansion-panel class="filter-panel">
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <mat-icon>payments</mat-icon>
+                  {{ 'LAND.PRICE' | translate }}
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              
+              <div class="range-inputs">
+                <mat-form-field appearance="outline">
+                  <mat-label>{{ 'LAND.MIN_PRICE' | translate }}</mat-label>
+                  <input matInput type="number" formControlName="minPrice">
+                  <span matSuffix>{{ 'COMMON.JOD' | translate }}</span>
+                </mat-form-field>
+                
+                <span class="range-separator">-</span>
+                
+                <mat-form-field appearance="outline">
+                  <mat-label>{{ 'LAND.MAX_PRICE' | translate }}</mat-label>
+                  <input matInput type="number" formControlName="maxPrice">
+                  <span matSuffix>{{ 'COMMON.JOD' | translate }}</span>
+                </mat-form-field>
+              </div>
+
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>{{ 'LAND.PRICE_TYPE' | translate }}</mat-label>
+                <mat-select formControlName="priceType">
+                  <mat-option value="">{{ 'COMMON.ALL' | translate }}</mat-option>
+                  <mat-option *ngFor="let type of priceTypes" [value]="type">
+                    {{ 'LAND.PRICE_TYPES.' + type.toUpperCase() | translate }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </mat-expansion-panel>
+
+            <!-- Land Type -->
+            <mat-expansion-panel class="filter-panel">
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <mat-icon>category</mat-icon>
+                  {{ 'LAND.LAND_TYPE' | translate }}
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>{{ 'LAND.LAND_TYPE' | translate }}</mat-label>
+                <mat-select formControlName="landType">
+                  <mat-option value="">{{ 'COMMON.ALL' | translate }}</mat-option>
+                  <mat-option *ngFor="let type of landTypes" [value]="type">
+                    {{ 'LAND.LAND_TYPES.' + type.toUpperCase() | translate }}
+                  </mat-option>
+                </mat-select>
+              </mat-form-field>
+            </mat-expansion-panel>
+
+            <!-- Features -->
+            <mat-expansion-panel class="filter-panel">
+              <mat-expansion-panel-header>
+                <mat-panel-title>
+                  <mat-icon>verified</mat-icon>
+                  {{ 'LAND.FEATURES' | translate }}
+                </mat-panel-title>
+              </mat-expansion-panel-header>
+              
+              <div class="checkboxes">
+                <mat-checkbox formControlName="waterSource">
+                  <mat-icon>water_drop</mat-icon>
+                  {{ 'LAND.WATER_SOURCE' | translate }}
+                </mat-checkbox>
+                
+                <mat-checkbox formControlName="electricity">
+                  <mat-icon>electrical_services</mat-icon>
+                  {{ 'LAND.ELECTRICITY' | translate }}
+                </mat-checkbox>
+                
+                <mat-checkbox formControlName="roadAccess">
+                  <mat-icon>add_road</mat-icon>
+                  {{ 'LAND.ROAD_ACCESS' | translate }}
+                </mat-checkbox>
+              </div>
+            </mat-expansion-panel>
+          </form>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button mat-raised-button color="primary" (click)="applyFilters()" class="full-width">
+            <mat-icon>search</mat-icon>
+            {{ 'COMMON.APPLY' | translate }}
+          </button>
+          <button mat-button (click)="resetFilters()" class="full-width">
+            <mat-icon>refresh</mat-icon>
+            {{ 'COMMON.RESET' | translate }}
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </aside>
+
+    <!-- Lands Grid -->
+    <main class="lands-main">
+      <!-- Loading -->
+      <app-loading *ngIf="loading"></app-loading>
+
+      <!-- Lands Grid -->
+      <div class="lands-grid" *ngIf="!loading && filteredLands.length > 0">
+        <mat-card class="land-card" *ngFor="let land of getPaginatedLands()" (click)="viewLand(land.id)">
+          <!-- Featured Badge -->
+          <div class="featured-badge" *ngIf="land.featured">
+            <mat-icon>star</mat-icon>
+            {{ 'LAND.FEATURED' | translate }}
+          </div>
+
+          <!-- Image -->
+          <div class="land-image">
+            <img [src]="land.images && land.images.length > 0 ? land.images[0] : 'assets/images/placeholder-land.jpg'" 
+                 [alt]="land.title | localize"
+                 onerror="this.src='assets/images/placeholder-land.jpg'">
+            <div class="image-overlay">
+              <mat-chip [color]="'primary'" selected>
+                {{ 'LAND.PRICE_TYPES.' + land.priceType.toUpperCase() | translate }}
+              </mat-chip>
+            </div>
+          </div>
+
+          <!-- Content -->
+          <mat-card-content>
+            <h3>{{ (land.title | localize) || ('LAND.UNTITLED' | translate) }}</h3>
+            
+            <p class="description">{{ (land.description | localize) || ('LAND.NO_DESCRIPTION' | translate) }}</p>
+
+            <div class="land-details">
+              <div class="detail-item">
+                <mat-icon>place</mat-icon>
+                <span>{{ land.location.city }}</span>
+              </div>
+              
+              <div class="detail-item">
+                <mat-icon>straighten</mat-icon>
+                <span>{{ land.area }} {{ 'LAND.DONUM' | translate }}</span>
+              </div>
+              
+              <div class="detail-item">
+                <mat-icon>category</mat-icon>
+                <span>{{ 'LAND.LAND_TYPES.' + land.landType.toUpperCase() | translate }}</span>
+              </div>
+            </div>
+
+            <div class="land-features">
+              <mat-chip *ngIf="land.waterSource" class="feature-chip">
+                <mat-icon>water_drop</mat-icon>
+                {{ 'LAND.WATER' | translate }}
+              </mat-chip>
+              <mat-chip *ngIf="land.electricity" class="feature-chip">
+                <mat-icon>electrical_services</mat-icon>
+                {{ 'LAND.ELECTRICITY' | translate }}
+              </mat-chip>
+              <mat-chip *ngIf="land.roadAccess" class="feature-chip">
+                <mat-icon>add_road</mat-icon>
+                {{ 'LAND.ROAD' | translate }}
+              </mat-chip>
+            </div>
+
+            <div class="land-price">
+              <mat-icon>payments</mat-icon>
+              <span>{{ land.price | number }} {{ 'COMMON.JOD' | translate }}</span>
+            </div>
+          </mat-card-content>
+
+          <!-- Actions -->
+          <mat-card-actions>
+            <button mat-button color="primary">
+              <mat-icon>visibility</mat-icon>
+              {{ 'COMMON.DETAILS' | translate }}
+            </button>
+            <button mat-raised-button color="accent" (click)="requestLand(land.id, $event)">
+              <mat-icon>send</mat-icon>
+              {{ 'REQUEST.REQUEST' | translate }}
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+
+      <!-- Empty State -->
+      <app-empty-state
+        *ngIf="!loading && filteredLands.length === 0"م
+        icon="search_off"
+        [title]="'LAND.NO_LANDS_FOUND' | translate"
+        [message]="'LAND.TRY_DIFFERENT_FILTERS' | translate"
+        [actionLabel]="'COMMON.RESET' | translate"
+        (action)="resetFilters()">
+      </app-empty-state>
+
+      <!-- Pagination -->
+      <mat-paginator
+        *ngIf="!loading && filteredLands.length > 0"
+        [length]="filteredLands.length"
+        [pageSize]="pageSize"
+        [pageSizeOptions]="[9, 18, 27, 36]"
+        (page)="onPageChange($event)"
+        showFirstLastButtons>
+      </mat-paginator>
+    </main>
+  </div>
+</div>
+
+
+
+

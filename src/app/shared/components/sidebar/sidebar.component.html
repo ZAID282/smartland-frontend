@@ -1,0 +1,43 @@
+<div class="sidebar" *ngIf="currentUser$ | async as user">
+  <!-- User Profile Section -->
+  <div class="sidebar-header">
+    <div class="user-profile">
+      <div class="user-avatar">
+        <mat-icon>account_circle</mat-icon>
+      </div>
+      <div class="user-info">
+        <h3 class="user-name">{{ getUserName(user) }}</h3>
+        <p class="user-email">{{ user.email }}</p>
+        <mat-chip [color]="'primary'" selected class="user-role">
+          {{ 'ROLES.' + user.role.toUpperCase() | translate }}
+        </mat-chip>
+      </div>
+    </div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <!-- Navigation Menu -->
+  <nav class="sidebar-nav">
+    <ul class="menu-list">
+      <li *ngFor="let item of menuItems" 
+          class="menu-item"
+          [class.active]="isActive(item.route)"
+          (click)="navigateTo(item.route)">
+        <mat-icon>{{ item.icon }}</mat-icon>
+        <span class="menu-label">{{ item.label | translate }}</span>
+        <mat-icon class="arrow-icon" *ngIf="isActive(item.route)">chevron_right</mat-icon>
+      </li>
+    </ul>
+  </nav>
+
+  <mat-divider></mat-divider>
+
+  <!-- Logout Button -->
+  <div class="sidebar-footer">
+    <button mat-button class="logout-button" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>{{ 'NAV.LOGOUT' | translate }}</span>
+    </button>
+  </div>
+</div>

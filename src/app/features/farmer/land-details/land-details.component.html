@@ -1,0 +1,258 @@
+<div class="details-container">
+  <!-- Loading -->
+  <app-loading *ngIf="loading"></app-loading>
+
+  <!-- Land Details -->
+  <div *ngIf="!loading && land">
+    <!-- Back Button -->
+    <button mat-button class="back-button" (click)="goBack()">
+      <mat-icon>arrow_back</mat-icon>
+      {{ 'COMMON.BACK' | translate }}
+    </button>
+
+    <!-- Image Gallery -->
+    <mat-card class="gallery-card">
+      <div class="main-image">
+        <img [src]="land.images && land.images.length > 0 ? land.images[selectedImageIndex] : 'assets/images/placeholder-land.jpg'" 
+             [alt]="land.title | localize"
+             onerror="this.src='assets/images/placeholder-land.jpg'">
+        
+        <!-- Featured Badge -->
+        <div class="featured-badge" *ngIf="land.featured">
+          <mat-icon>star</mat-icon>
+          {{ 'LAND.FEATURED' | translate }}
+        </div>
+
+        <!-- Navigation Arrows -->
+        <button mat-icon-button class="nav-arrow prev" 
+                *ngIf="land.images && land.images.length > 1"
+                (click)="selectImage(selectedImageIndex > 0 ? selectedImageIndex - 1 : land.images.length - 1)">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <button mat-icon-button class="nav-arrow next" 
+                *ngIf="land.images && land.images.length > 1"
+                (click)="selectImage(selectedImageIndex < land.images.length - 1 ? selectedImageIndex + 1 : 0)">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+
+      <!-- Thumbnails -->
+      <div class="thumbnails" *ngIf="land.images && land.images.length > 1">
+        <div class="thumbnail" 
+             *ngFor="let image of land.images; let i = index"
+             [class.active]="i === selectedImageIndex"
+             (click)="selectImage(i)">
+          <img [src]="image" [alt]="'Image ' + (i + 1)" onerror="this.src='assets/images/placeholder-land.jpg'">
+        </div>
+      </div>
+    </mat-card>
+
+    <!-- Main Content Grid -->
+    <div class="content-grid">
+      <!-- Left Column - Details -->
+      <div class="left-column">
+        <!-- Title & Basic Info -->
+        <mat-card class="info-card">
+          <h1>{{ land.title | localize }}</h1>
+          
+          <div class="basic-info">
+            <mat-chip color="primary" selected>
+              {{ 'LAND.PRICE_TYPES.' + land.priceType.toUpperCase() | translate }}
+            </mat-chip>
+            <mat-chip color="accent" selected>
+              {{ 'LAND.LAND_TYPES.' + land.landType.toUpperCase() | translate }}
+            </mat-chip>
+            <mat-chip [color]="'primary'" selected>
+              {{ 'LAND.STATUS.' + land.status.toUpperCase() | translate }}
+            </mat-chip>
+          </div>
+
+          <div class="price-section">
+            <mat-icon>payments</mat-icon>
+            <span class="price">{{ land.price | number }}</span>
+            <span class="currency">{{ 'COMMON.JOD' | translate }}</span>
+            <span class="price-type">/ {{ 'LAND.PRICE_TYPES.' + land.priceType.toUpperCase() | translate }}</span>
+          </div>
+
+          <p class="description">{{ land.description | localize }}</p>
+        </mat-card>
+
+        <!-- Key Features -->
+        <mat-card class="features-card">
+          <h2>
+            <mat-icon>category</mat-icon>
+            {{ 'LAND.KEY_FEATURES' | translate }}
+          </h2>
+
+          <div class="features-grid">
+            <div class="feature-item">
+              <mat-icon>straighten</mat-icon>
+              <div>
+                <span class="feature-label">{{ 'LAND.AREA' | translate }}</span>
+                <span class="feature-value">{{ land.area }} {{ 'LAND.DONUM' | translate }}</span>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <mat-icon>place</mat-icon>
+              <div>
+                <span class="feature-label">{{ 'LAND.LOCATION' | translate }}</span>
+                <span class="feature-value">{{ land.location.city }}, {{ land.location.governorate }}</span>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <mat-icon [color]="land.waterSource ? 'primary' : ''">water_drop</mat-icon>
+              <div>
+                <span class="feature-label">{{ 'LAND.WATER_SOURCE' | translate }}</span>
+                <span class="feature-value">{{ land.waterSource ? ('COMMON.YES' | translate) : ('COMMON.NO' | translate) }}</span>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <mat-icon [color]="land.electricity ? 'primary' : ''">electrical_services</mat-icon>
+              <div>
+                <span class="feature-label">{{ 'LAND.ELECTRICITY' | translate }}</span>
+                <span class="feature-value">{{ land.electricity ? ('COMMON.YES' | translate) : ('COMMON.NO' | translate) }}</span>
+              </div>
+            </div>
+
+            <div class="feature-item">
+              <mat-icon [color]="land.roadAccess ? 'primary' : ''">add_road</mat-icon>
+              <div>
+                <span class="feature-label">{{ 'LAND.ROAD_ACCESS' | translate }}</span>
+                <span class="feature-value">{{ land.roadAccess ? ('COMMON.YES' | translate) : ('COMMON.NO' | translate) }}</span>
+              </div>
+            </div>
+
+            <div class="feature-item" *ngIf="land.soilType">
+              <mat-icon>terrain</mat-icon>
+              <div>
+                <span class="feature-label">{{ 'LAND.SOIL_TYPE' | translate }}</span>
+                <span class="feature-value">{{ land.soilType }}</span>
+              </div>
+            </div>
+          </div>
+        </mat-card>
+
+        <!-- Location Map -->
+        <mat-card class="map-card">
+          <h2>
+            <mat-icon>map</mat-icon>
+            {{ 'LAND.MAP_LOCATION' | translate }}
+          </h2>
+          <div id="map" class="map"></div>
+          <div class="address">
+            <mat-icon>place</mat-icon>
+            <span>{{ land.location.address | localize }}</span>
+          </div>
+        </mat-card>
+
+        <!-- Additional Features -->
+        <mat-card class="additional-features" *ngIf="land.features && land.features.length > 0">
+          <h2>
+            <mat-icon>checklist</mat-icon>
+            {{ 'LAND.ADDITIONAL_FEATURES' | translate }}
+          </h2>
+          <div class="features-list">
+            <mat-chip *ngFor="let feature of land.features">
+              <mat-icon>check_circle</mat-icon>
+              {{ feature }}
+            </mat-chip>
+          </div>
+        </mat-card>
+
+        <!-- Documents -->
+        <mat-card class="documents-card" *ngIf="land.documents && land.documents.length > 0">
+          <h2>
+            <mat-icon>description</mat-icon>
+            {{ 'LAND.DOCUMENTS' | translate }}
+          </h2>
+          <mat-list>
+            <mat-list-item *ngFor="let doc of land.documents">
+              <mat-icon matListItemIcon>insert_drive_file</mat-icon>
+              <div matListItemTitle>{{ doc.name }}</div>
+              <div matListItemLine>{{ doc.uploadedAt | date:'short' }}</div>
+              <button mat-icon-button matListItemMeta>
+                <mat-icon>download</mat-icon>
+              </button>
+            </mat-list-item>
+          </mat-list>
+        </mat-card>
+      </div>
+
+      <!-- Right Column - Actions & Info -->
+      <aside class="right-column">
+        <!-- Action Card -->
+        <mat-card class="action-card">
+          <h3>{{ 'COMMON.INTERESTED' | translate }}</h3>
+          
+          <button mat-raised-button color="primary" class="full-width action-btn"
+                  (click)="requestLand()">
+            <mat-icon>send</mat-icon>
+            {{ 'REQUEST.REQUEST_LAND' | translate }}
+          </button>
+
+          <button mat-stroked-button class="full-width" (click)="contactOwner()">
+            <mat-icon>contact_mail</mat-icon>
+            {{ 'COMMON.CONTACT_OWNER' | translate }}
+          </button>
+
+          <button mat-button class="full-width" (click)="shareLand()">
+            <mat-icon>share</mat-icon>
+            {{ 'COMMON.SHARE' | translate }}
+          </button>
+
+          <mat-divider></mat-divider>
+
+          <!-- Owner Info -->
+          <div class="owner-info">
+            <h4>{{ 'LAND.OWNER' | translate }}</h4>
+            <div class="owner-details">
+              <mat-icon>person</mat-icon>
+              <span>{{ land.ownerName }}</span>
+            </div>
+          </div>
+
+          <mat-divider></mat-divider>
+
+          <!-- Stats -->
+          <div class="land-stats">
+            <div class="stat">
+              <mat-icon>visibility</mat-icon>
+              <span>{{ land.viewCount || 0 }} {{ 'LAND.VIEWS' | translate }}</span>
+            </div>
+            <div class="stat">
+              <mat-icon>event</mat-icon>
+              <span>{{ land.createdAt | date:'short' }}</span>
+            </div>
+          </div>
+        </mat-card>
+
+        <!-- Safety Tips -->
+        <mat-card class="tips-card">
+          <h3>
+            <mat-icon>info</mat-icon>
+            {{ 'COMMON.SAFETY_TIPS' | translate }}
+          </h3>
+          <ul>
+            <li>{{ 'TIPS.VERIFY_DOCUMENTS' | translate }}</li>
+            <li>{{ 'TIPS.VISIT_LAND' | translate }}</li>
+            <li>{{ 'TIPS.CHECK_OWNERSHIP' | translate }}</li>
+            <li>{{ 'TIPS.LEGAL_ADVICE' | translate }}</li>
+          </ul>
+        </mat-card>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Not Found -->
+  <app-empty-state
+    *ngIf="!loading && !land"
+    icon="search_off"
+    [title]="'LAND.NOT_FOUND' | translate"
+    [message]="'LAND.NOT_FOUND_MESSAGE' | translate"
+    [actionLabel]="'FARMER.BROWSE_LANDS' | translate"
+    (click)="goBack()">
+  </app-empty-state>
+</div>

@@ -1,0 +1,126 @@
+<div class="about-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="hero-title">من نحن</h1>
+      <p class="hero-subtitle">منصة ذكية لربط المزارعين بأصحاب الأراضي الزراعية</p>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="mission-vision">
+    <div class="container">
+      <div class="cards-grid">
+        <mat-card class="mission-card">
+          <mat-card-header>
+            <mat-icon class="section-icon">flag</mat-icon>
+            <mat-card-title>رسالتنا</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>
+              نسعى لتسهيل الوصول إلى الأراضي الزراعية وتمكين المزارعين من استثمار الأراضي غير المستغلة،
+              وبناء جسر من الثقة بين أصحاب الأراضي والمزارعين لتحقيق التنمية الزراعية المستدامة.
+            </p>
+          </mat-card-content>
+        </mat-card>
+
+        <mat-card class="vision-card">
+          <mat-card-header>
+            <mat-icon class="section-icon">visibility</mat-icon>
+            <mat-card-title>رؤيتنا</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <p>
+              أن نكون المنصة الرائدة في الأردن والمنطقة لتمكين القطاع الزراعي من خلال التكنولوجيا،
+              وأن نساهم في زيادة الإنتاج الزراعي وتحقيق الأمن الغذائي للمملكة.
+            </p>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="statistics-section">
+    <div class="container">
+      <h2 class="section-title">إنجازاتنا بالأرقام</h2>
+      <div class="stats-grid">
+        <div class="stat-card" *ngFor="let stat of statistics">
+          <mat-icon class="stat-icon">{{ stat.icon }}</mat-icon>
+          <h3 class="stat-value">{{ stat.value }}</h3>
+          <p class="stat-label">{{ stat.label }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Values -->
+  <section class="values-section">
+    <div class="container">
+      <h2 class="section-title">قيمنا الأساسية</h2>
+      <div class="values-grid">
+        <mat-card class="value-card" *ngFor="let value of values">
+          <mat-icon class="value-icon">{{ value.icon }}</mat-icon>
+          <h3>{{ value.title }}</h3>
+          <p>{{ value.description }}</p>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="timeline-section">
+    <div class="container">
+      <h2 class="section-title">مسيرتنا</h2>
+      <div class="timeline">
+        <div class="timeline-item" *ngFor="let item of timeline; let i = index">
+          <div class="timeline-marker">
+            <div class="timeline-dot"></div>
+          </div>
+          <mat-card class="timeline-card">
+            <div class="timeline-year">{{ item.year }}</div>
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description }}</p>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Partners Section -->
+  <section class="partners-section">
+    <div class="container">
+      <h2 class="section-title">شركاؤنا</h2>
+      <p class="section-subtitle">نفخر بالعمل مع أفضل المؤسسات والجهات الحكومية</p>
+      <div class="partners-grid">
+        <div class="partner-card" *ngFor="let partner of partners">
+          <div class="partner-logo">
+            <mat-icon>{{ partner.icon }}</mat-icon>
+          </div>
+          <h4>{{ partner.name }}</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call to Action -->
+  <section class="cta-section">
+    <div class="container">
+      <mat-card class="cta-card">
+        <h2>انضم إلينا اليوم</h2>
+        <p>سواء كنت مزارعاً تبحث عن أرض أو مالكاً لأرض غير مستغلة، نحن هنا لمساعدتك</p>
+        <div class="cta-buttons">
+          <button mat-raised-button color="primary" routerLink="/auth/register">
+            <mat-icon>person_add</mat-icon>
+            سجل الآن
+          </button>
+          <button mat-raised-button routerLink="/contact">
+            <mat-icon>contact_support</mat-icon>
+            تواصل معنا
+          </button>
+        </div>
+      </mat-card>
+    </div>
+  </section>
+</div>

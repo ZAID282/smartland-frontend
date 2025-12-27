@@ -1,0 +1,12 @@
+<h2 mat-dialog-title>{{ data.title | translate }}</h2>
+<mat-dialog-content>
+  <p>{{ data.message | translate }}</p>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">
+    {{ cancelText | translate }}
+  </button>
+  <button mat-raised-button [color]="confirmColor" (click)="onConfirm()">
+    {{ confirmText | translate }}
+  </button>
+</mat-dialog-actions>

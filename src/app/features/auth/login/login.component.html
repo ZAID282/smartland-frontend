@@ -1,0 +1,91 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <!-- Header -->
+    <div class="auth-header">
+      <mat-icon class="auth-icon">agriculture</mat-icon>
+      <h1>{{ 'AUTH.LOGIN_TITLE' | translate }}</h1>
+      <p>{{ 'APP.DESCRIPTION' | translate }}</p>
+    </div>
+
+    <!-- Login Form -->
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="auth-form">
+      <!-- Email -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'AUTH.EMAIL' | translate }}</mat-label>
+        <input matInput type="email" formControlName="email" appAutoFocus>
+        <mat-icon matPrefix>email</mat-icon>
+        <mat-error *ngIf="loginForm.get('email')?.hasError('required')">
+          {{ 'VALIDATION.REQUIRED' | translate }}
+        </mat-error>
+        <mat-error *ngIf="loginForm.get('email')?.hasError('email')">
+          {{ 'VALIDATION.EMAIL' | translate }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ 'AUTH.PASSWORD' | translate }}</mat-label>
+        <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password">
+        <mat-icon matPrefix>lock</mat-icon>
+        <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword">
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        <mat-error *ngIf="loginForm.get('password')?.hasError('required')">
+          {{ 'VALIDATION.REQUIRED' | translate }}
+        </mat-error>
+        <mat-error *ngIf="loginForm.get('password')?.hasError('minlength')">
+          {{ 'VALIDATION.MIN_LENGTH' | translate: {min: 6} }}
+        </mat-error>
+      </mat-form-field>
+
+      <!-- Remember Me & Forgot Password -->
+      <div class="form-row">
+        <mat-checkbox formControlName="rememberMe">
+          {{ 'AUTH.REMEMBER_ME' | translate }}
+        </mat-checkbox>
+        <a routerLink="/auth/forgot-password" class="forgot-link">
+          {{ 'AUTH.FORGOT_PASSWORD' | translate }}
+        </a>
+      </div>
+
+      <!-- Submit Button -->
+      <button mat-raised-button color="primary" type="submit" class="full-width submit-btn"
+              [disabled]="loading">
+        <mat-spinner diameter="20" *ngIf="loading"></mat-spinner>
+        <span *ngIf="!loading">{{ 'AUTH.LOGIN_TITLE' | translate }}</span>
+      </button>
+
+      <!-- Register Link -->
+      <div class="auth-footer">
+        <p>
+          {{ 'AUTH.NO_ACCOUNT' | translate }}
+          <a routerLink="/auth/register">{{ 'AUTH.REGISTER_NOW' | translate }}</a>
+        </p>
+      </div>
+    </form>
+
+    <!-- Demo Accounts -->
+    <mat-divider></mat-divider>
+    <div class="demo-accounts">
+      <p class="demo-title">{{ 'AUTH.DEMO_ACCOUNTS' | translate }}</p>
+      <div class="demo-buttons">
+        <button mat-stroked-button (click)="quickLogin('farmer@smartland.jo')">
+          <mat-icon>agriculture</mat-icon>
+          {{ 'ROLES.FARMER' | translate }}
+        </button>
+        <button mat-stroked-button (click)="quickLogin('owner@smartland.jo')">
+          <mat-icon>landscape</mat-icon>
+          {{ 'ROLES.LANDOWNER' | translate }}
+        </button>
+        <button mat-stroked-button (click)="quickLogin('ministry@smartland.jo')">
+          <mat-icon>account_balance</mat-icon>
+          {{ 'ROLES.MINISTRY' | translate }}
+        </button>
+        <button mat-stroked-button (click)="quickLogin('admin@smartland.jo')">
+          <mat-icon>admin_panel_settings</mat-icon>
+          {{ 'ROLES.ADMIN' | translate }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

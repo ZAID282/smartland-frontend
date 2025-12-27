@@ -1,0 +1,113 @@
+@import 'src/assets/styles/variables';
+@import 'src/assets/styles/mixins';
+
+.users-management-container {
+  padding: $spacing-lg;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.page-header {
+  margin-bottom: $spacing-xl;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: $spacing-xs;
+    color: $text-primary;
+  }
+
+  p {
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.filters-card {
+  margin-bottom: $spacing-xl;
+  padding: $spacing-lg;
+
+  .filters-content {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+
+    .search-field {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .role-chips {
+      mat-chip-set {
+        display: flex;
+        flex-wrap: wrap;
+        gap: $spacing-sm;
+      }
+
+      mat-chip {
+        cursor: pointer;
+
+        .count {
+          margin-left: $spacing-xs;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+.table-card {
+  overflow: hidden;
+
+  .table-container {
+    overflow-x: auto;
+    @include custom-scrollbar;
+  }
+
+  .users-table {
+    width: 100%;
+    min-width: 1200px;
+
+    th {
+      font-weight: 600;
+      color: $text-primary;
+      background-color: $background;
+    }
+
+    .user-cell {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, $primary-light, $primary);
+        @include flex-center;
+
+        mat-icon {
+          color: white;
+          font-size: 24px;
+          width: 24px;
+          height: 24px;
+        }
+      }
+
+      span {
+        font-weight: 500;
+      }
+    }
+
+    .table-row {
+      transition: background-color $transition-base;
+
+      &:hover {
+        background-color: rgba($primary, 0.05);
+      }
+    }
+  }
+}

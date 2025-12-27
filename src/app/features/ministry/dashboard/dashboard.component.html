@@ -1,0 +1,68 @@
+<div class="ministry-dashboard">
+  <div class="dashboard-header">
+    <div>
+      <h1>{{ 'MINISTRY.DASHBOARD' | translate }}</h1>
+      <p>{{ 'MINISTRY.DASHBOARD_SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+
+  <app-loading *ngIf="loading"></app-loading>
+
+  <div *ngIf="!loading" class="dashboard-content">
+    <div class="stats-grid">
+      <mat-card class="stat-card warning" (click)="navigateTo('pending-lands')">
+        <mat-icon>pending</mat-icon>
+        <div class="stat-content">
+          <h3>{{ stats.pendingLands }}</h3>
+          <p>{{ 'MINISTRY.PENDING_LANDS' | translate }}</p>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat-card info" (click)="navigateTo('pending-requests')">
+        <mat-icon>assignment</mat-icon>
+        <div class="stat-content">
+          <h3>{{ stats.pendingRequests }}</h3>
+          <p>{{ 'MINISTRY.PENDING_REQUESTS' | translate }}</p>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat-card success">
+        <mat-icon>check_circle</mat-icon>
+        <div class="stat-content">
+          <h3>{{ stats.approvedLands }}</h3>
+          <p>{{ 'MINISTRY.APPROVED_LANDS' | translate }}</p>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat-card primary" (click)="navigateTo('government-lands')">
+        <mat-icon>account_balance</mat-icon>
+        <div class="stat-content">
+          <h3>{{ stats.totalLands }}</h3>
+          <p>{{ 'MINISTRY.GOVERNMENT_LANDS' | translate }}</p>
+        </div>
+      </mat-card>
+    </div>
+
+    <mat-card class="quick-actions">
+      <h2>{{ 'DASHBOARD.QUICK_ACTIONS' | translate }}</h2>
+      <div class="actions-grid">
+        <button mat-raised-button color="primary" (click)="navigateTo('pending-lands')">
+          <mat-icon>landscape</mat-icon>
+          {{ 'MINISTRY.REVIEW_LANDS' | translate }}
+        </button>
+        <button mat-raised-button color="accent" (click)="navigateTo('pending-requests')">
+          <mat-icon>assignment</mat-icon>
+          {{ 'MINISTRY.REVIEW_REQUESTS' | translate }}
+        </button>
+        <button mat-raised-button (click)="navigateTo('verification')">
+          <mat-icon>verified</mat-icon>
+          {{ 'MINISTRY.VERIFY_DOCUMENTS' | translate }}
+        </button>
+        <button mat-raised-button (click)="navigateTo('government-lands')">
+          <mat-icon>add</mat-icon>
+          {{ 'MINISTRY.ADD_GOVERNMENT_LAND' | translate }}
+        </button>
+      </div>
+    </mat-card>
+  </div>
+</div>

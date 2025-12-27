@@ -1,0 +1,285 @@
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-background">
+      <div class="hero-shape shape-1"></div>
+      <div class="hero-shape shape-2"></div>
+      <div class="hero-shape shape-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <mat-icon>verified</mat-icon>
+        <span>منصة موثوقة من وزارة الزراعة</span>
+      </div>
+      <h1 class="hero-title">{{ 'HOME.HERO_TITLE' | translate }}</h1>
+      <p class="hero-subtitle">{{ 'HOME.HERO_SUBTITLE' | translate }}</p>
+      <div class="hero-actions">
+        <button mat-raised-button color="primary" size="large" routerLink="/auth/register" class="primary-btn">
+          <mat-icon>person_add</mat-icon>
+          {{ 'HOME.GET_STARTED' | translate }}
+          <mat-icon class="arrow-icon">arrow_forward</mat-icon>
+        </button>
+        <button mat-stroked-button size="large" routerLink="/about" class="secondary-btn">
+          <mat-icon>play_circle</mat-icon>
+          {{ 'HOME.LEARN_MORE' | translate }}
+        </button>
+      </div>
+      <div class="hero-features">
+        <div class="feature-pill">
+          <mat-icon>check_circle</mat-icon>
+          <span>تسجيل مجاني</span>
+        </div>
+        <div class="feature-pill">
+          <mat-icon>check_circle</mat-icon>
+          <span>آمن ومضمون</span>
+        </div>
+        <div class="feature-pill">
+          <mat-icon>check_circle</mat-icon>
+          <span>دعم فني 24/7</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="image-wrapper">
+        <div class="floating-card card-1" [@fadeInUp]>
+          <mat-icon>landscape</mat-icon>
+          <span class="animated-number">{{ animatedStats.lands }}+</span>
+          <small>أرض</small>
+        </div>
+        <div class="floating-card card-2" [@fadeInUp]>
+          <mat-icon>people</mat-icon>
+          <span class="animated-number">{{ animatedStats.users }}+</span>
+          <small>مستخدم</small>
+        </div>
+        <img src="assets/images/lands/hero-illustration.png" alt="SmartLand" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Section -->
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item" *ngFor="let stat of stats; let i = index" [@fadeInUp]="{value: '', params: {delay: i * 100}}">
+          <mat-icon [class.animate-icon]="true">{{ stat.icon }}</mat-icon>
+          <h3 class="counter">{{ stat.animatedValue || stat.value }}</h3>
+          <p>{{ stat.label | translate }}</p>
+          <div class="progress-bar">
+            <div class="progress-fill" [style.width]="stat.progress + '%'"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>{{ 'HOME.FEATURES_TITLE' | translate }}</h2>
+        <p>{{ 'HOME.FEATURES_SUBTITLE' | translate }}</p>
+      </div>
+      <div class="features-grid">
+        <mat-card class="feature-card" *ngFor="let feature of features; let i = index" [@fadeInUp]="{value: '', params: {delay: i * 100}}">
+          <div class="feature-number">{{ i + 1 }}</div>
+          <div class="feature-icon">
+            <mat-icon>{{ feature.icon }}</mat-icon>
+          </div>
+          <h3>{{ feature.title | translate }}</h3>
+          <p [class.expanded]="feature.expanded">{{ feature.description | translate }}</p>
+          <button mat-button class="read-more-btn" (click)="toggleFeature(i)" *ngIf="feature.hasMore">
+            <span>{{ feature.expanded ? 'إخفاء' : 'اقرأ المزيد' }}</span>
+            <mat-icon>{{ feature.expanded ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </button>
+        </mat-card>
+      </div>
+    </div>
+  </section>
+
+ب  <!-- Featured Lands Section -->
+  <section class="lands-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>{{ 'HOME.FEATURED_LANDS' | translate }}</h2>
+        <p>{{ 'HOME.FEATURED_LANDS_SUBTITLE' | translate }}</p>
+      </div>
+      
+      <!-- Filter Buttons -->
+      <div class="land-filters">
+        <button mat-stroked-button 
+                [class.active]="selectedFilter === 'all'"
+                (click)="filterLands('all')">
+          <mat-icon>apps</mat-icon>
+          <span>الكل</span>
+        </button>
+        <button mat-stroked-button 
+                [class.active]="selectedFilter === 'agricultural'"
+                (click)="filterLands('agricultural')">
+          <mat-icon>agriculture</mat-icon>
+          <span>زراعية</span>
+        </button>
+      </div>
+      
+      <div class="lands-grid">
+        <mat-card class="land-card" *ngFor="let land of filteredLands; let i = index" [@fadeIn]="{value: '', params: {delay: i * 50}}">
+          <div class="image-container">
+            <img [src]="land.images[0]" [alt]="land.title | localize" onerror="this.src='assets/images/lands/placeholder.jpg'">
+            <div class="land-badge verified">
+              <mat-icon>verified</mat-icon>
+              <span>موثّق</span>
+            </div>
+            <div class="land-badge status" [class.available]="land.status === 'available'" [class.reserved]="land.status === 'reserved'">
+              <mat-icon>{{ land.status === 'available' ? 'check_circle' : 'schedule' }}</mat-icon>
+              <span>{{ land.status === 'available' ? 'متاح' : 'محجوز' }}</span>
+            </div>
+            <button mat-icon-button class="favorite-btn" 
+                    [class.favorited]="$any(land).favorited"
+                    (click)="toggleFavorite(land, $event)"
+                    matTooltip="إضافة للمفضلة">
+              <mat-icon>{{ $any(land).favorited ? 'favorite' : 'favorite_border' }}</mat-icon>
+            </button>
+          </div>
+          <mat-card-content>
+            <h3>{{ land.title | localize }}</h3>
+            <p class="location">
+              <mat-icon>place</mat-icon>
+              {{ land.location.city }}
+            </p>
+            <div class="land-details">
+              <span>
+                <mat-icon>straighten</mat-icon>
+                {{ land.area }} {{ 'LAND.DONUM' | translate }}
+              </span>
+              <span class="price">{{ land.price | number }} {{ 'COMMON.JOD' | translate }}</span>
+            </div>
+          </mat-card-content>
+          <mat-card-actions>
+            <button mat-raised-button color="primary" (click)="viewLand(land)" class="view-btn">
+              <mat-icon>visibility</mat-icon>
+              {{ 'COMMON.VIEW' | translate }}
+            </button>
+            <button mat-icon-button (click)="quickView(land, $event)" matTooltip="معاينة سريعة" class="quick-view-btn">
+              <mat-icon>zoom_in</mat-icon>
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+
+      <div class="section-cta">
+        <button mat-raised-button color="primary" size="large" routerLink="/auth/register">
+          <mat-icon>explore</mat-icon>
+          {{ 'HOME.VIEW_ALL_LANDS' | translate }}
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>ماذا يقول عملاؤنا</h2>
+        <p>آراء وتجارب حقيقية من مستخدمينا</p>
+      </div>
+      <div class="testimonials-slider">
+        <button mat-icon-button class="slider-btn prev" (click)="previousTestimonial()" [disabled]="currentTestimonial === 0">
+          <mat-icon>chevron_left</mat-icon>
+        </button>
+        <div class="testimonials-track" [style.transform]="'translateX(' + (-currentTestimonial * 100) + '%)'">
+          <div class="testimonial-card" *ngFor="let testimonial of testimonials">
+            <div class="quote-icon">
+              <mat-icon>format_quote</mat-icon>
+            </div>
+            <p class="testimonial-text">{{ testimonial.text }}</p>
+            <div class="testimonial-author">
+              <div class="author-avatar">
+                <mat-icon>person</mat-icon>
+              </div>
+              <div class="author-info">
+                <h4>{{ testimonial.name }}</h4>
+                <p>{{ testimonial.role }}</p>
+                <div class="rating">
+                  <mat-icon *ngFor="let star of [1,2,3,4,5]">star</mat-icon>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button mat-icon-button class="slider-btn next" (click)="nextTestimonial()" [disabled]="currentTestimonial === testimonials.length - 1">
+          <mat-icon>chevron_right</mat-icon>
+        </button>
+      </div>
+      <div class="testimonial-dots">
+        <button *ngFor="let testimonial of testimonials; let i = index" 
+                [class.active]="i === currentTestimonial"
+                (click)="goToTestimonial(i)">
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <div class="section-header">
+        <h2>الأسئلة الشائعة</h2>
+        <p>إجابات على أكثر الأسئلة شيوعاً</p>
+      </div>
+      <mat-accordion class="faq-accordion">
+        <mat-expansion-panel *ngFor="let faq of faqs; let i = index" [expanded]="i === 0">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon>help_outline</mat-icon>
+              <span>{{ faq.question }}</span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+          <p>{{ faq.answer }}</p>
+        </mat-expansion-panel>
+      </mat-accordion>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <div class="cta-background">
+      <div class="cta-shape shape-1"></div>
+      <div class="cta-shape shape-2"></div>
+    </div>
+    <div class="container">
+      <div class="cta-content">
+        <div class="cta-icon">
+          <mat-icon>rocket_launch</mat-icon>
+        </div>
+        <h2>{{ 'HOME.CTA_TITLE' | translate }}</h2>
+        <p>{{ 'HOME.CTA_SUBTITLE' | translate }}</p>
+        <button mat-raised-button color="accent" size="large" routerLink="/auth/register" class="cta-button">
+          <mat-icon>arrow_forward</mat-icon>
+          {{ 'HOME.START_NOW' | translate }}
+        </button>
+        <div class="cta-features">
+          <div class="cta-feature">
+            <mat-icon>verified_user</mat-icon>
+            <span>حماية كاملة</span>
+          </div>
+          <div class="cta-feature">
+            <mat-icon>flash_on</mat-icon>
+            <span>إجراءات سريعة</span>
+          </div>
+          <div class="cta-feature">
+            <mat-icon>support_agent</mat-icon>
+            <span>دعم مستمر</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scroll to Top Button -->
+  <button mat-fab class="scroll-to-top" 
+          *ngIf="showScrollTop"
+          (click)="scrollToTop()"
+          [@fadeIn]
+          matTooltip="العودة للأعلى">
+    <mat-icon>arrow_upward</mat-icon>
+  </button>
+</div>

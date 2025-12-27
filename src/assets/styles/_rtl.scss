@@ -1,0 +1,105 @@
+// RTL Support
+body.rtl {
+  direction: rtl;
+  font-family: $font-family-ar;
+
+  // Text Alignment
+  .text-left {
+    text-align: right !important;
+  }
+
+  .text-right {
+    text-align: left !important;
+  }
+
+  // Margins & Paddings
+  .ml-1, .ml-2, .ml-3, .ml-4 {
+    margin-left: 0 !important;
+  }
+
+  .ml-1 { margin-right: 0.5rem !important; }
+  .ml-2 { margin-right: 1rem !important; }
+  .ml-3 { margin-right: 1.5rem !important; }
+  .ml-4 { margin-right: 2rem !important; }
+
+  .mr-1, .mr-2, .mr-3, .mr-4 {
+    margin-right: 0 !important;
+  }
+
+  .mr-1 { margin-left: 0.5rem !important; }
+  .mr-2 { margin-left: 1rem !important; }
+  .mr-3 { margin-left: 1.5rem !important; }
+  .mr-4 { margin-left: 2rem !important; }
+
+  .pl-1, .pl-2, .pl-3, .pl-4 {
+    padding-left: 0 !important;
+  }
+
+  .pl-1 { padding-right: 0.5rem !important; }
+  .pl-2 { padding-right: 1rem !important; }
+  .pl-3 { padding-right: 1.5rem !important; }
+  .pl-4 { padding-right: 2rem !important; }
+
+  .pr-1, .pr-2, .pr-3, .pr-4 {
+    padding-right: 0 !important;
+  }
+
+  .pr-1 { padding-left: 0.5rem !important; }
+  .pr-2 { padding-left: 1rem !important; }
+  .pr-3 { padding-left: 1.5rem !important; }
+  .pr-4 { padding-left: 2rem !important; }
+
+  // Float
+  .float-left {
+    float: right !important;
+  }
+
+  .float-right {
+    float: left !important;
+  }
+
+  // Material Icons
+  mat-icon {
+    transform: scaleX(-1);
+  }
+
+  // Form Controls
+  input, textarea, select {
+    text-align: right;
+  }
+
+  // Checkboxes & Radio buttons
+  .mat-checkbox-inner-container,
+  .mat-radio-container {
+    margin-right: 0;
+    margin-left: 8px;
+  }
+
+  // Dropdown arrows
+  .mat-select-arrow {
+    margin: 0 8px 0 0;
+  }
+
+  // Menu
+  .mat-menu-panel {
+    transform-origin: right top !important;
+  }
+
+  // Drawer
+  .mat-drawer {
+    &.mat-drawer-end {
+      right: auto;
+      left: 0;
+    }
+
+    &.mat-drawer-start {
+      left: auto;
+      right: 0;
+    }
+  }
+}
+
+body.ltr {
+  direction: ltr;
+  font-family: $font-family-en;
+}

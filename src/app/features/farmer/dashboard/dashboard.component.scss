@@ -1,0 +1,241 @@
+@import 'src/assets/styles/variables';
+@import 'src/assets/styles/mixins';
+
+.dashboard-container {
+  padding: $spacing-lg;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.dashboard-header {
+  @include flex-between;
+  margin-bottom: $spacing-xl;
+
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-md;
+    align-items: flex-start;
+
+    button {
+      width: 100%;
+    }
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: $spacing-xs;
+    color: $text-primary;
+  }
+
+  p {
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-xl;
+
+  .stat-card {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    padding: $spacing-lg;
+    border-left: 4px solid;
+    transition: all $transition-base;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $shadow-lg;
+    }
+
+    &.primary {
+      border-color: $primary;
+      mat-icon { color: $primary; }
+    }
+
+    &.success {
+      border-color: $success;
+      mat-icon { color: $success; }
+    }
+
+    &.warning {
+      border-color: $warning;
+      mat-icon { color: $warning; }
+    }
+
+    &.info {
+      border-color: $info;
+      mat-icon { color: $info; }
+    }
+
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+    }
+
+    .stat-content {
+      h3 {
+        font-size: 2rem;
+        margin: 0 0 $spacing-xs 0;
+        color: $text-primary;
+      }
+
+      p {
+        margin: 0;
+        color: $text-secondary;
+        font-size: 0.875rem;
+      }
+    }
+  }
+}
+
+.section-card {
+  margin-bottom: $spacing-xl;
+  padding: $spacing-xl;
+
+  @include mobile {
+    padding: $spacing-lg;
+  }
+
+  .section-header {
+    @include flex-between;
+    margin-bottom: $spacing-lg;
+
+    h2 {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      margin: 0;
+      color: $text-primary;
+
+      mat-icon {
+        color: $primary;
+      }
+    }
+  }
+}
+
+.lands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: $spacing-lg;
+
+  .land-card {
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &:hover {
+      transform: translateY(-8px);
+      box-shadow: $shadow-lg;
+    }
+
+    img {
+      height: 200px;
+      object-fit: cover;
+    }
+
+    mat-card-content {
+      padding: $spacing-md;
+
+      h3 {
+        @include text-ellipsis(2);
+        margin-bottom: $spacing-md;
+        color: $text-primary;
+      }
+
+      .land-info {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-sm;
+        margin-bottom: $spacing-md;
+
+        .info-item {
+          display: flex;
+          align-items: center;
+          gap: $spacing-xs;
+          color: $text-secondary;
+          font-size: 0.875rem;
+
+          mat-icon {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+          }
+        }
+      }
+
+      .land-price {
+        display: flex;
+        align-items: center;
+        gap: $spacing-xs;
+        color: $primary;
+        font-size: 1.25rem;
+        font-weight: 600;
+
+        mat-icon {
+          font-size: 24px;
+          width: 24px;
+          height: 24px;
+        }
+      }
+    }
+
+    mat-card-actions {
+      padding: $spacing-md;
+      border-top: 1px solid $border-color;
+      @include flex-between;
+    }
+  }
+}
+
+.requests-table {
+  overflow-x: auto;
+
+  table {
+    width: 100%;
+
+    th {
+      font-weight: 600;
+      color: $text-primary;
+    }
+
+    td {
+      color: $text-secondary;
+    }
+  }
+}
+
+.quick-actions {
+  h2 {
+    margin-bottom: $spacing-lg;
+    color: $text-primary;
+  }
+
+  .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $spacing-md;
+
+    button {
+      padding: $spacing-lg;
+      height: auto;
+      font-size: 1rem;
+
+      mat-icon {
+        margin-bottom: $spacing-xs;
+        font-size: 32px;
+        width: 32px;
+        height: 32px;
+      }
+    }
+  }
+}

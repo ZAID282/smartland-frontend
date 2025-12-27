@@ -1,0 +1,209 @@
+<div class="admin-dashboard">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div>
+      <h1>{{ 'ADMIN.DASHBOARD' | translate }}</h1>
+      <p>{{ 'ADMIN.DASHBOARD_SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <app-loading *ngIf="loading"></app-loading>
+
+  <!-- Dashboard Content -->
+  <div *ngIf="!loading && stats">
+    <!-- Main Statistics Grid -->
+    <div class="stats-grid">
+      <mat-card class="stat-card primary" (click)="navigateTo('users-management')">
+        <div class="stat-icon">
+          <mat-icon>people</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3>{{ userStats?.totalUsers || stats.totalUsers }}</h3>
+          <p>{{ 'ADMIN.TOTAL_USERS' | translate }}</p>
+          <div class="stat-detail">
+            <span>{{ userStats?.verified || 0 }} {{ 'ADMIN.VERIFIED' | translate }}</span>
+          </div>
+        </div>
+        <mat-icon class="arrow-icon">arrow_forward</mat-icon>
+      </mat-card>
+
+      <mat-card class="stat-card success">
+        <div class="stat-icon">
+          <mat-icon>landscape</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3>{{ stats.totalLands }}</h3>
+          <p>{{ 'DASHBOARD.TOTAL_LANDS' | translate }}</p>
+          <div class="stat-detail">
+            <span>{{ stats.approvedLands }} {{ 'ADMIN.APPROVED' | translate }}</span>
+            <span>{{ stats.pendingLands }} {{ 'ADMIN.PENDING' | translate }}</span>
+          </div>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat-card warning">
+        <div class="stat-icon">
+          <mat-icon>assignment</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3>{{ stats.totalRequests }}</h3>
+          <p>{{ 'DASHBOARD.TOTAL_REQUESTS' | translate }}</p>
+          <div class="stat-detail">
+            <span>{{ stats.pendingRequests }} {{ 'ADMIN.PENDING' | translate }}</span>
+            <span>{{ stats.approvedRequests }} {{ 'ADMIN.APPROVED' | translate }}</span>
+          </div>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat-card info">
+        <div class="stat-icon">
+          <mat-icon>trending_up</mat-icon>
+        </div>
+        <div class="stat-content">
+          <h3>{{ stats.availableLands }}</h3>
+          <p>{{ 'DASHBOARD.AVAILABLE_LANDS' | translate }}</p>
+          <div class="stat-detail">
+            <span>{{ 'ADMIN.ACTIVE' | translate }}</span>
+          </div>
+        </div>
+      </mat-card>
+    </div>
+
+    <!-- User Breakdown -->
+    <div class="content-grid">
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>group</mat-icon>
+            {{ 'ADMIN.USERS_BY_ROLE' | translate }}
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="user-roles-grid" *ngIf="userStats">
+            <div class="role-item">
+              <div class="role-icon farmer">
+                <mat-icon>agriculture</mat-icon>
+              </div>
+              <div class="role-info">
+                <h4>{{ userStats.farmers }}</h4>
+                <p>{{ 'ROLES.FARMER' | translate }}</p>
+              </div>
+            </div>
+
+            <div class="role-item">
+              <div class="role-icon landowner">
+                <mat-icon>landscape</mat-icon>
+              </div>
+              <div class="role-info">
+                <h4>{{ userStats.landowners }}</h4>
+                <p>{{ 'ROLES.LANDOWNER' | translate }}</p>
+              </div>
+            </div>
+
+            <div class="role-item">
+              <div class="role-icon ministry">
+                <mat-icon>account_balance</mat-icon>
+              </div>
+              <div class="role-info">
+                <h4>{{ userStats.ministry }}</h4>
+                <p>{{ 'ROLES.MINISTRY' | translate }}</p>
+              </div>
+            </div>
+
+            <div class="role-item">
+              <div class="role-icon admin">
+                <mat-icon>admin_panel_settings</mat-icon>
+              </div>
+              <div class="role-info">
+                <h4>{{ userStats.admins }}</h4>
+                <p>{{ 'ROLES.ADMIN' | translate }}</p>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="chart-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>map</mat-icon>
+            {{ 'ADMIN.LANDS_BY_GOVERNORATE' | translate }}
+          </mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="governorate-list" *ngIf="landsChartData.length > 0">
+            <div class="governorate-item" *ngFor="let item of landsChartData.slice(0, 5)">
+              <div class="governorate-info">
+                <mat-icon>place</mat-icon>
+                <span>{{ item.name }}</span>
+              </div>
+              <div class="governorate-count">
+                <span class="count">{{ item.value }}</span>
+                <mat-progress-bar mode="determinate" 
+                                  [value]="(item.value / stats.totalLands) * 100">
+                </mat-progress-bar>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Recent Activity -->
+    <mat-card class="activity-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>history</mat-icon>
+          {{ 'DASHBOARD.RECENT_ACTIVITY' | translate }}
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="activity-list" *ngIf="stats.recentActivity && stats.recentActivity.length > 0">
+          <div class="activity-item" *ngFor="let activity of stats.recentActivity">
+            <div class="activity-icon" [class]="activity.color">
+              <mat-icon>{{ activity.icon }}</mat-icon>
+            </div>
+            <div class="activity-content">
+              <p class="activity-description">{{ activity.description | localize }}</p>
+              <span class="activity-date">{{ activity.date | date:'short' }}</span>
+            </div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <!-- Quick Actions -->
+    <mat-card class="quick-actions-card">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>flash_on</mat-icon>
+          {{ 'DASHBOARD.QUICK_ACTIONS' | translate }}
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <div class="actions-grid">
+          <button mat-raised-button color="primary" (click)="navigateTo('users-management')">
+            <mat-icon>person_add</mat-icon>
+            {{ 'ADMIN.MANAGE_USERS' | translate }}
+          </button>
+          
+          <button mat-raised-button color="accent" (click)="navigateTo('reports')">
+            <mat-icon>assessment</mat-icon>
+            {{ 'ADMIN.VIEW_REPORTS' | translate }}
+          </button>
+          
+          <button mat-raised-button (click)="navigateTo('roles-permissions')">
+            <mat-icon>security</mat-icon>
+            {{ 'ADMIN.MANAGE_ROLES' | translate }}
+          </button>
+          
+          <button mat-raised-button (click)="navigateTo('settings')">
+            <mat-icon>settings</mat-icon>
+            {{ 'ADMIN.SYSTEM_SETTINGS' | translate }}
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

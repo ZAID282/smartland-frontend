@@ -1,0 +1,52 @@
+@import 'src/assets/styles/variables';
+@import 'src/assets/styles/mixins';
+
+.settings-container {
+  padding: $spacing-lg;
+  max-width: 1000px;
+  margin: 0 auto;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.page-header {
+  margin-bottom: $spacing-xl;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: $spacing-xs;
+    color: $text-primary;
+  }
+
+  p {
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.settings-card {
+  margin-bottom: $spacing-lg;
+
+  mat-card-header {
+    margin-bottom: $spacing-lg;
+  }
+
+  .full-width {
+    width: 100%;
+    margin-bottom: $spacing-md;
+  }
+
+  .settings-toggles {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-lg;
+    margin-top: $spacing-lg;
+  }
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}

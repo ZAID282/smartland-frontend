@@ -1,0 +1,344 @@
+<div class="add-land-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1>{{ 'LAND.ADD_LAND' | translate }}</h1>
+      <p>{{ 'LANDOWNER.ADD_LAND_SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- Stepper -->
+  <mat-card class="form-card">
+    <mat-horizontal-stepper [linear]="true" #stepper [selectedIndex]="currentStep" (selectionChange)="onStepChange($event)">
+      
+      <!-- Step 1: Basic Information -->
+      <mat-step [completed]="isStepValid(0)">
+        <ng-template matStepLabel>{{ 'LAND.BASIC_INFO' | translate }}</ng-template>
+        
+        <div class="step-content">
+          <h2>{{ 'LAND.BASIC_INFO' | translate }}</h2>
+          <p class="step-description">{{ 'LAND.BASIC_INFO_DESC' | translate }}</p>
+
+          <form [formGroup]="landForm">
+            <!-- Title Arabic -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'LAND.TITLE' | translate }} ({{ 'COMMON.ARABIC' | translate }})</mat-label>
+              <input matInput formControlName="titleAr" appAutoFocus>
+              <mat-icon matPrefix>title</mat-icon>
+              <mat-hint align="end">{{ landForm.get('titleAr')?.value?.length || 0 }} / 10</mat-hint>
+              <mat-error *ngIf="landForm.get('titleAr')?.hasError('required')">
+                {{ 'VALIDATION.REQUIRED' | translate }}
+              </mat-error>
+              <mat-error *ngIf="landForm.get('titleAr')?.hasError('minlength')">
+                {{ 'VALIDATION.MIN_LENGTH' | translate: {min: 10} }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Title English -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'LAND.TITLE' | translate }} ({{ 'COMMON.ENGLISH' | translate }})</mat-label>
+              <input matInput formControlName="titleEn">
+              <mat-icon matPrefix>title</mat-icon>
+              <mat-hint align="end">{{ landForm.get('titleEn')?.value?.length || 0 }} / 10</mat-hint>
+              <mat-error *ngIf="landForm.get('titleEn')?.hasError('required')">
+                {{ 'VALIDATION.REQUIRED' | translate }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Description Arabic -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'LAND.DESCRIPTION' | translate }} ({{ 'COMMON.ARABIC' | translate }})</mat-label>
+              <textarea matInput formControlName="descriptionAr" rows="5"></textarea>
+              <mat-icon matPrefix>description</mat-icon>
+              <mat-hint align="end">{{ landForm.get('descriptionAr')?.value?.length || 0 }} / 50</mat-hint>
+              <mat-error *ngIf="landForm.get('descriptionAr')?.hasError('required')">
+                {{ 'VALIDATION.REQUIRED' | translate }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Description English -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'LAND.DESCRIPTION' | translate }} ({{ 'COMMON.ENGLISH' | translate }})</mat-label>
+              <textarea matInput formControlName="descriptionEn" rows="5"></textarea>
+              <mat-icon matPrefix>description</mat-icon>
+              <mat-hint align="end">{{ landForm.get('descriptionEn')?.value?.length || 0 }} / 50</mat-hint>
+              <mat-error *ngIf="landForm.get('descriptionEn')?.hasError('required')">
+                {{ 'VALIDATION.REQUIRED' | translate }}
+              </mat-error>
+            </mat-form-field>
+          </form>
+
+          <div class="step-actions">
+            <button mat-button (click)="cancel()">{{ 'COMMON.CANCEL' | translate }}</button>
+            <button mat-raised-button color="primary" (click)="nextStep()">
+              {{ 'COMMON.NEXT' | translate }}
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </div>
+      </mat-step>
+
+      <!-- Step 2: Location -->
+      <mat-step [completed]="isStepValid(1)">
+        <ng-template matStepLabel>{{ 'LAND.LOCATION' | translate }}</ng-template>
+        
+        <div class="step-content">
+          <h2>{{ 'LAND.LOCATION' | translate }}</h2>
+          <p class="step-description">{{ 'LAND.LOCATION_DESC' | translate }}</p>
+
+          <form [formGroup]="landForm">
+            <div class="form-row">
+              <!-- Governorate -->
+              <mat-form-field appearance="outline" class="half-width">
+                <mat-label>{{ 'LAND.GOVERNORATE' | translate }}</mat-label>
+                <mat-select formControlName="governorate">
+                  <mat-option *ngFor="let gov of governorates" [value]="gov.id">
+                    {{ gov.name | localize }}
+                  </mat-option>
+                </mat-select>
+                <mat-icon matPrefix>location_city</mat-icon>
+                <mat-error *ngIf="landForm.get('governorate')?.hasError('required')">
+                  {{ 'VALIDATION.REQUIRED' | translate }}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- City -->
+              <mat-form-field appearance="outline" class="half-width">
+                <mat-label>{{ 'LAND.CITY' | translate }}</mat-label>
+                <mat-select formControlName="city" [disabled]="!selectedGovernorate">
+                  <mat-option *ngFor="let city of getCities()" [value]="city.id">
+                    {{ city.name | localize }}
+                  </mat-option>
+                </mat-select>
+                <mat-icon matPrefix>place</mat-icon>
+                <mat-error *ngIf="landForm.get('city')?.hasError('required')">
+                  {{ 'VALIDATION.REQUIRED' | translate }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Address Arabic -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'LAND.ADDRESS' | translate }} ({{ 'COMMON.ARABIC' | translate }})</mat-label>
+              <textarea matInput formControlName="addressAr" rows="2"></textarea>
+              <mat-icon matPrefix>home</mat-icon>
+              <mat-error *ngIf="landForm.get('addressAr')?.hasError('required')">
+                {{ 'VALIDATION.REQUIRED' | translate }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Address English -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'LAND.ADDRESS' | translate }} ({{ 'COMMON.ENGLISH' | translate }})</mat-label>
+              <textarea matInput formControlName="addressEn" rows="2"></textarea>
+              <mat-icon matPrefix>home</mat-icon>
+              <mat-error *ngIf="landForm.get('addressEn')?.hasError('required')">
+                {{ 'VALIDATION.REQUIRED' | translate }}
+              </mat-error>
+            </mat-form-field>
+
+            <div class="form-row">
+              <!-- Latitude -->
+              <mat-form-field appearance="outline" class="half-width">
+                <mat-label>{{ 'LAND.LATITUDE' | translate }}</mat-label>
+                <input matInput type="number" formControlName="latitude" step="0.000001">
+                <mat-icon matPrefix>my_location</mat-icon>
+                <mat-error *ngIf="landForm.get('latitude')?.hasError('required')">
+                  {{ 'VALIDATION.REQUIRED' | translate }}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Longitude -->
+              <mat-form-field appearance="outline" class="half-width">
+                <mat-label>{{ 'LAND.LONGITUDE' | translate }}</mat-label>
+                <input matInput type="number" formControlName="longitude" step="0.000001">
+                <mat-icon matPrefix>my_location</mat-icon>
+                <mat-error *ngIf="landForm.get('longitude')?.hasError('required')">
+                  {{ 'VALIDATION.REQUIRED' | translate }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+          </form>
+
+          <div class="step-actions">
+            <button mat-button (click)="previousStep()">
+              <mat-icon>arrow_back</mat-icon>
+              {{ 'COMMON.PREVIOUS' | translate }}
+            </button>
+            <button mat-raised-button color="primary" (click)="nextStep()">
+              {{ 'COMMON.NEXT' | translate }}
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </div>
+      </mat-step>
+
+      <!-- Step 3: Details -->
+      <mat-step [completed]="isStepValid(2)">
+        <ng-template matStepLabel>{{ 'LAND.DETAILS' | translate }}</ng-template>
+        
+        <div class="step-content">
+          <h2>{{ 'LAND.DETAILS' | translate }}</h2>
+          <p class="step-description">{{ 'LAND.DETAILS_DESC' | translate }}</p>
+
+          <form [formGroup]="landForm">
+            <div class="form-row">
+              <!-- Area -->
+              <mat-form-field appearance="outline" class="half-width">
+                <mat-label>{{ 'LAND.AREA_DONUM' | translate }}</mat-label>
+                <input matInput type="number" formControlName="area" min="0.1" step="0.1">
+                <mat-icon matPrefix>straighten</mat-icon>
+                <span matSuffix>{{ 'LAND.DONUM' | translate }}</span>
+                <mat-error *ngIf="landForm.get('area')?.hasError('required')">
+                  {{ 'VALIDATION.REQUIRED' | translate }}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Price -->
+              <mat-form-field appearance="outline" class="half-width">
+                <mat-label>{{ 'LAND.PRICE' | translate }}</mat-label>
+                <input matInput type="number" formControlName="price" min="0">
+                <mat-icon matPrefix>payments</mat-icon>
+                <span matSuffix>{{ 'COMMON.JOD' | translate }}</span>
+                <mat-error *ngIf="landForm.get('price')?.hasError('required')">
+                  {{ 'VALIDATION.REQUIRED' | translate }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <div class="form-row">
+              <!-- Price Type -->
+              <mat-form-field appearance="outline" class="half-width">
+                <mat-label>{{ 'LAND.PRICE_TYPE' | translate }}</mat-label>
+                <mat-select formControlName="priceType">
+                  <mat-option *ngFor="let type of priceTypes" [value]="type">
+                    {{ 'LAND.PRICE_TYPES.' + type.toUpperCase() | translate }}
+                  </mat-option>
+                </mat-select>
+                <mat-icon matPrefix>sell</mat-icon>
+                <mat-error *ngIf="landForm.get('priceType')?.hasError('required')">
+                  {{ 'VALIDATION.REQUIRED' | translate }}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Land Type -->
+              <mat-form-field appearance="outline" class="half-width">
+                <mat-label>{{ 'LAND.LAND_TYPE' | translate }}</mat-label>
+                <mat-select formControlName="landType">
+                  <mat-option *ngFor="let type of landTypes" [value]="type">
+                    {{ 'LAND.LAND_TYPES.' + type.toUpperCase() | translate }}
+                  </mat-option>
+                </mat-select>
+                <mat-icon matPrefix>category</mat-icon>
+                <mat-error *ngIf="landForm.get('landType')?.hasError('required')">
+                  {{ 'VALIDATION.REQUIRED' | translate }}
+                </mat-error>
+              </mat-form-field>
+            </div>
+
+            <!-- Soil Type -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'LAND.SOIL_TYPE' | translate }}</mat-label>
+              <input matInput formControlName="soilType">
+              <mat-icon matPrefix>terrain</mat-icon>
+            </mat-form-field>
+          </form>
+
+          <div class="step-actions">
+            <button mat-button (click)="previousStep()">
+              <mat-icon>arrow_back</mat-icon>
+              {{ 'COMMON.PREVIOUS' | translate }}
+            </button>
+            <button mat-raised-button color="primary" (click)="nextStep()">
+              {{ 'COMMON.NEXT' | translate }}
+              <mat-icon>arrow_forward</mat-icon>
+            </button>
+          </div>
+        </div>
+      </mat-step>
+
+      <!-- Step 4: Features & Images -->
+      <mat-step>
+        <ng-template matStepLabel>{{ 'LAND.FEATURES' | translate }}</ng-template>
+        
+        <div class="step-content">
+          <h2>{{ 'LAND.FEATURES_IMAGES' | translate }}</h2>
+          <p class="step-description">{{ 'LAND.FEATURES_DESC' | translate }}</p>
+
+          <form [formGroup]="landForm">
+            <!-- Features Checkboxes -->
+            <div class="features-grid">
+              <mat-checkbox formControlName="waterSource">
+                <mat-icon>water_drop</mat-icon>
+                {{ 'LAND.WATER_SOURCE' | translate }}
+              </mat-checkbox>
+
+              <mat-checkbox formControlName="electricity">
+                <mat-icon>electrical_services</mat-icon>
+                {{ 'LAND.ELECTRICITY' | translate }}
+              </mat-checkbox>
+
+              <mat-checkbox formControlName="roadAccess">
+                <mat-icon>add_road</mat-icon>
+                {{ 'LAND.ROAD_ACCESS' | translate }}
+              </mat-checkbox>
+
+              <mat-checkbox formControlName="irrigation">
+                <mat-icon>water</mat-icon>
+                {{ 'LAND.IRRIGATION' | translate }}
+              </mat-checkbox>
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <!-- Image Upload -->
+            <div class="image-upload-section">
+              <h3>{{ 'LAND.IMAGES' | translate }}</h3>
+              
+              <div class="upload-area">
+                <input type="file" #fileInput 
+                       accept="image/*" 
+                       multiple 
+                       (change)="onFileSelected($event)"
+                       style="display: none;">
+                
+                <button mat-raised-button color="accent" (click)="fileInput.click()">
+                  <mat-icon>add_photo_alternate</mat-icon>
+                  {{ 'LAND.UPLOAD_IMAGES' | translate }}
+                </button>
+                <p class="upload-hint">{{ 'LAND.UPLOAD_HINT' | translate }}</p>
+              </div>
+
+              <!-- Uploaded Images Preview -->
+              <div class="images-preview" *ngIf="uploadedImages.length > 0">
+                <div class="image-item" *ngFor="let image of uploadedImages; let i = index">
+                  <img [src]="image" alt="Land Image">
+                  <button mat-icon-button class="remove-btn" (click)="removeImage(i)">
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </form>
+
+          <div class="step-actions">
+            <button mat-button (click)="previousStep()">
+              <mat-icon>arrow_back</mat-icon>
+              {{ 'COMMON.PREVIOUS' | translate }}
+            </button>
+            <button mat-raised-button color="primary" 
+                    (click)="onSubmit()"
+                    [disabled]="submitting || landForm.invalid">
+              <mat-spinner diameter="20" *ngIf="submitting"></mat-spinner>
+              <span *ngIf="!submitting">
+                <mat-icon>check</mat-icon>
+                {{ 'COMMON.SUBMIT' | translate }}
+              </span>
+            </button>
+          </div>
+        </div>
+      </mat-step>
+
+    </mat-horizontal-stepper>
+  </mat-card>
+</div>

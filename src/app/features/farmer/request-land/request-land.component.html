@@ -1,0 +1,242 @@
+<div class="request-container">
+  <!-- Loading -->
+  <app-loading *ngIf="loading"></app-loading>
+
+  <!-- Request Form -->
+  <div *ngIf="!loading && land">
+    <!-- Header -->
+    <div class="page-header">
+      <div>
+        <h1>{{ 'REQUEST.REQUEST_LAND' | translate }}</h1>
+        <p>{{ 'REQUEST.REQUEST_SUBTITLE' | translate }}</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+      <!-- Left Column - Form -->
+      <mat-card class="form-card">
+        <mat-card-header>
+          <mat-card-title>
+            <mat-icon>assignment</mat-icon>
+            {{ 'REQUEST.REQUEST_DETAILS' | translate }}
+          </mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+          <form [formGroup]="requestForm" (ngSubmit)="onSubmit()">
+            
+            <!-- National ID -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'AUTH.NATIONAL_ID' | translate }}</mat-label>
+              <input matInput formControlName="nationalId" maxlength="10">
+              <mat-icon matPrefix>badge</mat-icon>
+              <mat-hint>{{ 'AUTH.NATIONAL_ID_HINT' | translate }}</mat-hint>
+              <mat-error *ngIf="requestForm.get('nationalId')?.hasError('required')">
+                {{ 'VALIDATION.REQUIRED' | translate }}
+              </mat-error>
+              <mat-error *ngIf="requestForm.get('nationalId')?.hasError('pattern')">
+                {{ 'VALIDATION.NATIONAL_ID' | translate }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Request Type -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'REQUEST.REQUEST_TYPE' | translate }}</mat-label>
+              <mat-select formControlName="requestType">
+                <mat-option value="rent">
+                  {{ 'LAND.PRICE_TYPES.RENT' | translate }}
+                </mat-option>
+                <mat-option value="investment">
+                  {{ 'LAND.PRICE_TYPES.INVESTMENT' | translate }}
+                </mat-option>
+              </mat-select>
+              <mat-icon matPrefix>category</mat-icon>
+              <mat-error *ngIf="requestForm.get('requestType')?.hasError('required')">
+                {{ 'VALIDATION.REQUIRED' | translate }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Duration -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'REQUEST.DURATION_MONTHS' | translate }}</mat-label>
+              <input matInput type="number" formControlName="duration" min="1">
+              <mat-icon matPrefix>schedule</mat-icon>
+              <mat-hint>{{ 'REQUEST.DURATION_HINT' | translate }}</mat-hint>
+              <mat-error *ngIf="requestForm.get('duration')?.hasError('required')">
+                {{ 'VALIDATION.REQUIRED' | translate }}
+              </mat-error>
+              <mat-error *ngIf="requestForm.get('duration')?.hasError('min')">
+                {{ 'VALIDATION.MIN_VALUE' | translate: {min: 1} }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Proposed Price -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'REQUEST.PROPOSED_PRICE' | translate }}</mat-label>
+              <input matInput type="number" formControlName="proposedPrice" min="0">
+              <mat-icon matPrefix>payments</mat-icon>
+              <span matSuffix>{{ 'COMMON.JOD' | translate }}</span>
+              <mat-error *ngIf="requestForm.get('proposedPrice')?.hasError('required')">
+                {{ 'VALIDATION.REQUIRED' | translate }}
+              </mat-error>
+            </mat-form-field>
+
+            <mat-divider></mat-divider>
+
+            <!-- Business Plan (Arabic) -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'REQUEST.BUSINESS_PLAN' | translate }} ({{ 'COMMON.ARABIC' | translate }})</mat-label>
+              <textarea matInput formControlName="businessPlanAr" 
+                        rows="6" 
+                        [placeholder]="'REQUEST.BUSINESS_PLAN_HINT' | translate"></textarea>
+              <mat-icon matPrefix>description</mat-icon>
+              <mat-hint align="end">
+                {{ requestForm.get('businessPlanAr')?.value?.length || 0 }} / 50
+              </mat-hint>
+              <mat-error *ngIf="requestForm.get('businessPlanAr')?.hasError('required')">
+                {{ 'VALIDATION.REQUIRED' | translate }}
+              </mat-error>
+              <mat-error *ngIf="requestForm.get('businessPlanAr')?.hasError('minlength')">
+                {{ 'VALIDATION.MIN_LENGTH' | translate: {min: 50} }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Business Plan (English) -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'REQUEST.BUSINESS_PLAN' | translate }} ({{ 'COMMON.ENGLISH' | translate }})</mat-label>
+              <textarea matInput formControlName="businessPlanEn" 
+                        rows="6" 
+                        [placeholder]="'REQUEST.BUSINESS_PLAN_HINT' | translate"></textarea>
+              <mat-icon matPrefix>description</mat-icon>
+              <mat-hint align="end">
+                {{ requestForm.get('businessPlanEn')?.value?.length || 0 }} / 50
+              </mat-hint>
+              <mat-error *ngIf="requestForm.get('businessPlanEn')?.hasError('required')">
+                {{ 'VALIDATION.REQUIRED' | translate }}
+              </mat-error>
+              <mat-error *ngIf="requestForm.get('businessPlanEn')?.hasError('minlength')">
+                {{ 'VALIDATION.MIN_LENGTH' | translate: {min: 50} }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Experience -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'REQUEST.EXPERIENCE' | translate }}</mat-label>
+              <textarea matInput formControlName="experience" 
+                        rows="3" 
+                        [placeholder]="'REQUEST.EXPERIENCE_HINT' | translate"></textarea>
+              <mat-icon matPrefix>work</mat-icon>
+              <mat-error *ngIf="requestForm.get('experience')?.hasError('required')">
+                {{ 'VALIDATION.REQUIRED' | translate }}
+              </mat-error>
+            </mat-form-field>
+
+            <!-- Previous Projects -->
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>{{ 'REQUEST.PREVIOUS_PROJECTS' | translate }}</mat-label>
+              <textarea matInput formControlName="previousProjects" 
+                        rows="3" 
+                        [placeholder]="'REQUEST.PREVIOUS_PROJECTS_HINT' | translate"></textarea>
+              <mat-icon matPrefix>folder</mat-icon>
+            </mat-form-field>
+          </form>
+        </mat-card-content>
+
+        <mat-card-actions align="end">
+          <button mat-button (click)="cancel()" [disabled]="submitting">
+            {{ 'COMMON.CANCEL' | translate }}
+          </button>
+          <button mat-raised-button color="primary" 
+                  (click)="onSubmit()"
+                  [disabled]="submitting || requestForm.invalid">
+            <mat-spinner diameter="20" *ngIf="submitting"></mat-spinner>
+            <span *ngIf="!submitting">{{ 'COMMON.SUBMIT' | translate }}</span>
+          </button>
+        </mat-card-actions>
+      </mat-card>
+
+      <!-- Right Column - Land Info -->
+      <aside class="sidebar">
+        <mat-card class="land-summary">
+          <mat-card-header>
+            <mat-card-title>{{ 'LAND.LAND_DETAILS' | translate }}</mat-card-title>
+          </mat-card-header>
+
+          <img mat-card-image [src]="land.images[0] || 'assets/images/placeholder-land.jpg'" 
+               [alt]="land.title | localize">
+
+          <mat-card-content>
+            <h3>{{ land.title | localize }}</h3>
+
+            <div class="info-list">
+              <div class="info-item">
+                <mat-icon>place</mat-icon>
+                <span>{{ land.location.city }}, {{ land.location.governorate }}</span>
+              </div>
+
+              <div class="info-item">
+                <mat-icon>straighten</mat-icon>
+                <span>{{ land.area }} {{ 'LAND.DONUM' | translate }}</span>
+              </div>
+
+              <div class="info-item">
+                <mat-icon>category</mat-icon>
+                <span>{{ 'LAND.LAND_TYPES.' + land.landType.toUpperCase() | translate }}</span>
+              </div>
+
+              <div class="info-item">
+                <mat-icon>payments</mat-icon>
+                <span class="price">{{ land.price | number }} {{ 'COMMON.JOD' | translate }}</span>
+              </div>
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <div class="features">
+              <h4>{{ 'LAND.FEATURES' | translate }}</h4>
+              <div class="feature-chips">
+                <mat-chip *ngIf="land.waterSource">
+                  <mat-icon>water_drop</mat-icon>
+                  {{ 'LAND.WATER' | translate }}
+                </mat-chip>
+                <mat-chip *ngIf="land.electricity">
+                  <mat-icon>electrical_services</mat-icon>
+                  {{ 'LAND.ELECTRICITY' | translate }}
+                </mat-chip>
+                <mat-chip *ngIf="land.roadAccess">
+                  <mat-icon>add_road</mat-icon>
+                  {{ 'LAND.ROAD' | translate }}
+                </mat-chip>
+              </div>
+            </div>
+          </mat-card-content>
+
+          <mat-card-actions>
+            <button mat-button color="primary" [routerLink]="['/farmer/land-details', landId]">
+              <mat-icon>visibility</mat-icon>
+              {{ 'LAND.VIEW_FULL' | translate }}
+            </button>
+          </mat-card-actions>
+        </mat-card>
+
+        <!-- Tips Card -->
+        <mat-card class="tips-card">
+          <mat-card-header>
+            <mat-card-title>
+              <mat-icon>lightbulb</mat-icon>
+              {{ 'COMMON.TIPS' | translate }}
+            </mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <ul>
+              <li>{{ 'TIPS.DETAILED_PLAN' | translate }}</li>
+              <li>{{ 'TIPS.REALISTIC_PRICE' | translate }}</li>
+              <li>{{ 'TIPS.SHOW_EXPERIENCE' | translate }}</li>
+              <li>{{ 'TIPS.BE_PROFESSIONAL' | translate }}</li>
+            </ul>
+          </mat-card-content>
+        </mat-card>
+      </aside>
+    </div>
+  </div>
+</div>

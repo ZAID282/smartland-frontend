@@ -1,0 +1,134 @@
+<div class="requests-container">
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1>{{ 'REQUEST.MY_REQUESTS' | translate }}</h1>
+      <p>{{ 'REQUEST.MY_REQUESTS_SUBTITLE' | translate }}</p>
+    </div>
+    <button mat-raised-button color="primary" routerLink="/farmer/browse-lands">
+      <mat-icon>add</mat-icon>
+      {{ 'REQUEST.NEW_REQUEST' | translate }}
+    </button>
+  </div>
+
+  <!-- Status Filter Chips -->
+  <div class="filter-chips">
+    <mat-chip-list aria-label="Status filter">
+      <mat-chip *ngFor="let status of statusOptions"
+                [selected]="filterStatus === status"
+                [color]="filterStatus === status ? 'primary' : undefined"
+                (click)="filterStatus = status; applyFilter()">
+        <mat-icon *ngIf="status !== 'all'">{{ getStatusIcon(status) }}</mat-icon>
+        {{ 'REQUEST.STATUS.' + status.toUpperCase() | translate }}
+        <span class="count">({{ getRequestCount(status) }})</span>
+      </mat-chip>
+    </mat-chip-list>
+  </div>
+
+  <!-- Loading -->
+  <app-loading *ngIf="loading"></app-loading>
+
+  <!-- Requests Table -->
+  <mat-card *ngIf="!loading && filteredRequests.length > 0" class="table-card">
+    <div class="table-container">
+      <table mat-table [dataSource]="filteredRequests" class="requests-table">
+        
+        <!-- Land Column -->
+        <ng-container matColumnDef="land">
+          <th mat-header-cell *matHeaderCellDef>{{ 'LAND.LAND' | translate }}</th>
+          <td mat-cell *matCellDef="let request">
+            <div class="land-cell">
+              <img [src]="request.land?.images[0] || 'assets/images/placeholder-land.jpg'" 
+                   [alt]="request.land?.title | localize">
+              <div class="land-info">
+                <span class="land-title">{{ request.land?.title | localize }}</span>
+                <span class="land-location">
+                  <mat-icon>place</mat-icon>
+                  {{ request.land?.location.city }}
+                </span>
+              </div>
+            </div>
+          </td>
+        </ng-container>
+
+        <!-- Type Column -->
+        <ng-container matColumnDef="type">
+          <th mat-header-cell *matHeaderCellDef>{{ 'REQUEST.REQUEST_TYPE' | translate }}</th>
+          <td mat-cell *matCellDef="let request">
+            <mat-chip>
+              {{ 'LAND.PRICE_TYPES.' + request.requestType.toUpperCase() | translate }}
+            </mat-chip>
+          </td>
+        </ng-container>
+
+        <!-- Price Column -->
+        <ng-container matColumnDef="price">
+          <th mat-header-cell *matHeaderCellDef>{{ 'REQUEST.PROPOSED_PRICE' | translate }}</th>
+          <td mat-cell *matCellDef="let request">
+            <span class="price">{{ request.proposedPrice | number }} {{ 'COMMON.JOD' | translate }}</span>
+          </td>
+        </ng-container>
+
+        <!-- Date Column -->
+        <ng-container matColumnDef="date">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.DATE' | translate }}</th>
+          <td mat-cell *matCellDef="let request">
+            {{ request.createdAt | date:'short' }}
+          </td>
+        </ng-container>
+
+        <!-- Status Column -->
+        <ng-container matColumnDef="status">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.STATUS' | translate }}</th>
+          <td mat-cell *matCellDef="let request">
+            <mat-chip [color]="getStatusColor(request.status)" selected>
+              <mat-icon>{{ getStatusIcon(request.status) }}</mat-icon>
+              {{ 'REQUEST.STATUS.' + request.status.toUpperCase() | translate }}
+            </mat-chip>
+          </td>
+        </ng-container>
+
+        <!-- Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.ACTIONS' | translate }}</th>
+          <td mat-cell *matCellDef="let request">
+            <button mat-icon-button [matMenuTriggerFor]="menu">
+              <mat-icon>more_vert</mat-icon>
+            </button>
+            <mat-menu #menu="matMenu">
+              <button mat-menu-item (click)="viewRequest(request)">
+                <mat-icon>visibility</mat-icon>
+                {{ 'COMMON.VIEW' | translate }}
+              </button>
+              <button mat-menu-item (click)="viewLand(request.landId)">
+                <mat-icon>landscape</mat-icon>
+                {{ 'LAND.VIEW_LAND' | translate }}
+              </button>
+              <button mat-menu-item 
+                      *ngIf="request.status === 'pending'"
+                      (click)="cancelRequest(request)">
+                <mat-icon color="warn">cancel</mat-icon>
+                {{ 'REQUEST.CANCEL' | translate }}
+              </button>
+            </mat-menu>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;" 
+            class="table-row"></tr>
+      </table>
+    </div>
+  </mat-card>
+
+  <!-- Empty State -->
+  <app-empty-state
+    *ngIf="!loading && filteredRequests.length === 0"
+    icon="assignment"
+    [title]="'REQUEST.NO_REQUESTS' | translate"
+    [message]="'REQUEST.NO_REQUESTS_MESSAGE' | translate"
+    [actionLabel]="'FARMER.BROWSE_LANDS' | translate"
+    actionIcon="search"
+    routerLink="/farmer/browse-lands">
+  </app-empty-state>
+</div>

@@ -1,0 +1,86 @@
+// Colors - Primary Palette
+$primary: #2E7D32;        // أخضر زراعي
+$primary-light: #4CAF50;
+$primary-dark: #1B5E20;
+
+$secondary: #FF6F00;      // برتقالي
+$secondary-light: #FF9800;
+$secondary-dark: #E65100;
+
+$accent: #0288D1;         // أزرق
+$accent-light: #03A9F4;
+$accent-dark: #01579B;
+
+// Status Colors
+$success: #388E3C;
+$warning: #F57C00;
+$danger: #D32F2F;
+$info: #1976D2;
+
+// Neutral Colors
+$white: #FFFFFF;
+$black: #000000;
+$background: #F5F5F5;
+$surface: #FFFFFF;
+
+// Text Colors
+$text-primary: #212121;
+$text-secondary: #757575;
+$text-disabled: #BDBDBD;
+$text-hint: #9E9E9E;
+
+// Border & Divider
+$border-color: #E0E0E0;
+$divider-color: #EEEEEE;
+
+// Shadows
+$shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 4px 12px rgba(0, 0, 0, 0.12);
+$shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.16);
+$shadow-xl: 0 12px 40px rgba(0, 0, 0, 0.2);
+
+// Border Radius
+$border-radius: 8px;
+$border-radius-sm: 4px;
+$border-radius-lg: 12px;
+$border-radius-xl: 16px;
+
+// Spacing
+$spacing-xs: 0.25rem;   // 4px
+$spacing-sm: 0.5rem;    // 8px
+$spacing-md: 1rem;      // 16px
+$spacing-lg: 1.5rem;    // 24px
+$spacing-xl: 2rem;      // 32px
+$spacing-xxl: 3rem;     // 48px
+
+// Breakpoints
+$breakpoint-xs: 320px;
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1440px;
+
+// Transitions
+$transition-fast: 0.15s ease;
+$transition-base: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+// Z-index
+$z-dropdown: 1000;
+$z-sticky: 1020;
+$z-fixed: 1030;
+$z-modal-backdrop: 1040;
+$z-modal: 1050;
+$z-popover: 1060;
+$z-tooltip: 1070;
+
+// Typography
+$font-family-ar: 'Tajawal', 'Cairo', sans-serif;
+$font-family-en: 'Roboto', 'Open Sans', sans-serif;
+$font-size-base: 16px;
+$line-height-base: 1.6;
+
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;

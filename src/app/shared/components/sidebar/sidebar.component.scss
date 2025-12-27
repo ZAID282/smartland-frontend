@@ -1,0 +1,240 @@
+@import 'src/assets/styles/variables';
+@import 'src/assets/styles/mixins';
+
+.sidebar {
+  width: 280px;
+  height: 100vh;
+  background: white;
+  box-shadow: $shadow-md;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: $z-sticky;
+  overflow-y: auto;
+  @include custom-scrollbar;
+
+  @include mobile {
+    width: 100%;
+    height: auto;
+    position: relative;
+  }
+
+  .sidebar-header {
+    padding: $spacing-xl;
+
+    .user-profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+
+      .user-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, $primary-light, $primary);
+        @include flex-center;
+        margin-bottom: $spacing-md;
+
+        mat-icon {
+          font-size: 48px;
+          width: 48px;
+          height: 48px;
+          color: white;
+        }
+      }
+
+      .user-info {
+        width: 100%;
+
+        .user-name {
+          font-size: 1.1rem;
+          font-weight: 600;
+          margin: 0 0 $spacing-xs 0;
+          color: $text-primary;
+          @include text-ellipsis(1);
+        }
+
+        .user-email {
+          font-size: 0.875rem;
+          color: $text-secondary;
+          margin: 0 0 $spacing-md 0;
+          @include text-ellipsis(1);
+        }
+
+        .user-role {
+          font-size: 0.75rem;
+          height: 28px;
+        }
+      }
+    }
+  }
+
+  mat-divider {
+    margin: $spacing-md 0;
+  }
+
+  .sidebar-nav {
+    flex: 1;
+    padding: $spacing-md 0;
+
+    .menu-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+
+      .menu-item {
+        display: flex;
+        align-items: center;
+        gap: $spacing-md;
+        padding: $spacing-md $spacing-xl;
+        cursor: pointer;
+        transition: all $transition-base;
+        position: relative;
+        color: $text-secondary;
+
+        &::before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 0;
+          height: 100%;
+          width: 4px;
+          background: $primary;
+          transform: scaleY(0);
+          transition: transform $transition-base;
+        }
+
+        mat-icon {
+          font-size: 24px;
+          width: 24px;
+          height: 24px;
+        }
+
+        .menu-label {
+          flex: 1;
+          font-weight: 500;
+          font-size: 0.95rem;
+        }
+
+        .arrow-icon {
+          font-size: 20px;
+          width: 20px;
+          height: 20px;
+          color: $primary;
+        }
+
+        &:hover {
+          background-color: rgba($primary, 0.05);
+          color: $primary;
+
+          mat-icon {
+            color: $primary;
+          }
+        }
+
+        &.active {
+          background-color: rgba($primary, 0.1);
+          color: $primary;
+          font-weight: 600;
+
+          &::before {
+            transform: scaleY(1);
+          }
+
+          mat-icon {
+            color: $primary;
+          }
+        }
+      }
+    }
+  }
+
+  .sidebar-footer {
+    padding: $spacing-lg;
+
+    .logout-button {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: $spacing-sm;
+      padding: $spacing-md;
+      color: $danger;
+      border: 1px solid $danger;
+      border-radius: $border-radius;
+      transition: all $transition-base;
+
+      &:hover {
+        background-color: $danger;
+        color: white;
+      }
+
+      mat-icon {
+        font-size: 20px;
+        width: 20px;
+        height: 20px;
+      }
+    }
+  }
+}
+
+// Dark mode support
+body.dark-theme .sidebar {
+  background: var(--bg-primary);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+
+  .sidebar-header {
+    .user-profile {
+      .user-info {
+        .user-name {
+          color: var(--text-primary);
+        }
+
+        .user-email {
+          color: var(--text-secondary);
+        }
+      }
+    }
+  }
+
+  .sidebar-nav {
+    .menu-list {
+      .menu-item {
+        color: var(--text-secondary);
+
+        &:hover {
+          background-color: rgba($primary, 0.1);
+        }
+
+        &.active {
+          background-color: rgba($primary, 0.15);
+          color: $primary;
+        }
+      }
+    }
+  }
+}
+
+// RTL Support
+body.rtl .sidebar {
+  left: auto;
+  right: 0;
+
+  .sidebar-nav {
+    .menu-list {
+      .menu-item {
+        &::before {
+          left: auto;
+          right: 0;
+        }
+
+        .arrow-icon {
+          transform: scaleX(-1);
+        }
+      }
+    }
+  }
+}

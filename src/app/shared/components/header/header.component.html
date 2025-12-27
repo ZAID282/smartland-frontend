@@ -1,0 +1,92 @@
+<mat-toolbar color="primary" class="header">
+  <div class="container header-content">
+    <!-- Logo & Brand -->
+    <div class="header-brand" routerLink="/">
+      <mat-icon>agriculture</mat-icon>
+      <span class="brand-name">{{ 'APP.TITLE' | translate }}</span>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="header-nav" *ngIf="!(currentUser$ | async)">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        {{ 'NAV.HOME' | translate }}
+      </a>
+      <a routerLink="/about" routerLinkActive="active">
+        {{ 'NAV.ABOUT' | translate }}
+      </a>
+      <a routerLink="/contact" routerLinkActive="active">
+        {{ 'NAV.CONTACT' | translate }}
+      </a>
+    </nav>
+
+    <div class="spacer"></div>
+
+    <!-- Actions -->
+    <div class="header-actions">
+      <!-- Language Toggle -->
+      <button mat-icon-button (click)="toggleLanguage()" matTooltip="{{ 'NAV.LANGUAGE' | translate }}">
+        <mat-icon>language</mat-icon>
+      </button>
+
+      <!-- Theme Toggle -->
+      <button mat-icon-button (click)="toggleTheme()" matTooltip="{{ 'NAV.THEME' | translate }}">
+        <mat-icon>{{ (isDarkMode$ | async) === 'dark' ? 'light_mode' : 'dark_mode' }}</mat-icon>
+      </button>
+
+      <!-- Not Logged In -->
+      <ng-container *ngIf="!(currentUser$ | async)">
+        <button mat-button routerLink="/auth/login">
+          <mat-icon>login</mat-icon>
+          {{ 'NAV.LOGIN' | translate }}
+        </button>
+        <button mat-raised-button color="accent" routerLink="/auth/register">
+          {{ 'NAV.REGISTER' | translate }}
+        </button>
+      </ng-container>
+
+      <!-- Logged In -->
+      <ng-container *ngIf="currentUser$ | async as user">
+        <!-- Dashboard -->
+        <button mat-raised-button color="accent" (click)="navigateToDashboard()">
+          <mat-icon>dashboard</mat-icon>
+          {{ 'NAV.DASHBOARD' | translate }}
+        </button>
+
+        <!-- User Menu -->
+        <button mat-icon-button [matMenuTriggerFor]="userMenu" class="user-menu-button">
+          <mat-icon>account_circle</mat-icon>
+        </button>
+        <mat-menu #userMenu="matMenu">
+          <div class="user-menu-header">
+            <div class="user-avatar">
+              <mat-icon>account_circle</mat-icon>
+            </div>
+            <div class="user-info">
+              <div class="user-name">{{ getUserName(user) }}</div>
+              <div class="user-email">{{ user.email }}</div>
+              <div class="user-role">
+                <mat-chip color="primary" selected>
+                  {{ 'ROLES.' + user.role.toUpperCase() | translate }}
+                </mat-chip>
+              </div>
+            </div>
+          </div>
+          <mat-divider></mat-divider>
+          <button mat-menu-item routerLink="/profile">
+            <mat-icon>person</mat-icon>
+            {{ 'NAV.PROFILE' | translate }}
+          </button>
+          <button mat-menu-item routerLink="/settings">
+            <mat-icon>settings</mat-icon>
+            {{ 'NAV.SETTINGS' | translate }}
+          </button>
+          <mat-divider></mat-divider>
+          <button mat-menu-item (click)="logout()">
+            <mat-icon color="warn">logout</mat-icon>
+            {{ 'NAV.LOGOUT' | translate }}
+          </button>
+        </mat-menu>
+      </ng-container>
+    </div>
+  </div>
+</mat-toolbar>

@@ -1,0 +1,34 @@
+@import 'src/assets/styles/variables';
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xxl;
+  text-align: center;
+  color: $text-secondary;
+
+  .empty-icon {
+    font-size: 80px;
+    width: 80px;
+    height: 80px;
+    opacity: 0.3;
+    margin-bottom: $spacing-lg;
+  }
+
+  .empty-title {
+    font-size: 1.5rem;
+    margin-bottom: $spacing-md;
+    color: $text-primary;
+  }
+
+  .empty-message {
+    max-width: 400px;
+    margin-bottom: $spacing-lg;
+  }
+
+  .empty-action {
+    margin-top: $spacing-md;
+  }
+}

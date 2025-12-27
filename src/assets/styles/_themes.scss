@@ -1,0 +1,572 @@
+// Light Theme (Default)
+body.light-theme {
+  --bg-primary: #{$white};
+  --bg-secondary: #{$background};
+  --text-primary: #{$text-primary};
+  --text-secondary: #{$text-secondary};
+  --border-color: #{$border-color};
+  --shadow: #{$shadow-sm};
+  --hero-gradient: linear-gradient(135deg, #0F2027 0%, #203A43 50%, #2C5364 100%);
+  --card-bg: #{$white};
+  --card-bg-hover: #{$white};
+  --stats-bg: rgba(255, 255, 255, 0.95);
+  --feature-bg: #{$white};
+  --cta-gradient: linear-gradient(135deg, #2E7D32 0%, #1B5E20 100%);
+}
+
+// Dark Theme
+body.dark-theme {
+  --bg-primary: #1E1E1E;
+  --bg-secondary: #121212;
+  --text-primary: #E0E0E0;
+  --text-secondary: #B0B0B0;
+  --border-color: #333333;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --hero-gradient: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d0d0d 100%);
+  --card-bg: #1E1E1E;
+  --card-bg-hover: #252525;
+  --stats-bg: rgba(30, 30, 30, 0.6);
+  --feature-bg: #1a1a1a;
+  --cta-gradient: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+
+  background-color: var(--bg-secondary) !important;
+  color: var(--text-primary) !important;
+
+  // Material Components
+  mat-card,
+  .mat-mdc-card {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+  }
+
+  mat-toolbar,
+  .mat-toolbar {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+  }
+
+  mat-form-field,
+  .mat-mdc-form-field {
+    .mat-mdc-text-field-wrapper {
+      background-color: var(--bg-primary) !important;
+    }
+
+    input,
+    textarea {
+      color: var(--text-primary) !important;
+    }
+
+    label {
+      color: var(--text-secondary) !important;
+    }
+  }
+
+  .mat-mdc-menu-panel {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+  }
+
+  .mat-mdc-list,
+  .mat-mdc-list-item {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+  }
+
+  input, textarea, select {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+  }
+
+  // Header dark mode
+  .header {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%) !important;
+    
+    .nav-item {
+      color: var(--text-primary) !important;
+      
+      &:hover, &.active {
+        color: #4CAF50 !important;
+      }
+    }
+  }
+  
+  .user-menu-header {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%) !important;
+  }
+  
+  // Footer dark mode
+  .footer {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%) !important;
+    color: var(--text-primary) !important;
+    
+    h3, p, a {
+      color: var(--text-primary) !important;
+    }
+    
+    .social-links button {
+      background: rgba(76, 175, 80, 0.2) !important;
+      color: var(--text-primary) !important;
+      
+      &:hover {
+        background: rgba(76, 175, 80, 0.4) !important;
+      }
+    }
+  }
+
+  // Text colors
+  h1, h2, h3, h4, h5, h6, p, span, div {
+    color: var(--text-primary);
+  }
+
+  // Links
+  a {
+    color: var(--text-primary);
+  }
+
+  // Borders
+  mat-divider,
+  .mat-divider {
+    border-color: var(--border-color) !important;
+  }
+
+  // Home Page Specific Overrides
+  .hero-section {
+    background: var(--hero-gradient) !important;
+    
+    .hero-title {
+      color: var(--text-primary) !important;
+    }
+    
+    .hero-subtitle {
+      color: rgba(224, 224, 224, 0.9) !important;
+    }
+  }
+
+  .hero-image {
+    background: linear-gradient(135deg, rgba(30, 30, 30, 0.8) 0%, rgba(18, 18, 18, 0.6) 100%) !important;
+  }
+
+  .stats-card, .floating-card {
+    background: var(--stats-bg) !important;
+    color: var(--text-primary) !important;
+  }
+
+  .stats-section {
+    background: var(--bg-secondary) !important;
+    
+    .stat-item {
+      h3, p {
+        color: var(--text-primary) !important;
+      }
+    }
+  }
+
+  .features-section {
+    background: var(--bg-secondary) !important;
+  }
+
+  .feature-card {
+    background: var(--feature-bg) !important;
+    
+    &:hover {
+      background: var(--card-bg-hover) !important;
+    }
+    
+    h3 {
+      color: var(--text-primary) !important;
+    }
+    
+    p {
+      color: var(--text-secondary) !important;
+    }
+  }
+
+  .how-it-works-section {
+    background: var(--bg-secondary) !important;
+  }
+
+  .step-card {
+    background: var(--card-bg) !important;
+    
+    &:hover {
+      background: var(--card-bg-hover) !important;
+    }
+    
+    h3 {
+      color: var(--text-primary) !important;
+    }
+    
+    p {
+      color: var(--text-secondary) !important;
+    }
+  }
+
+  .lands-section {
+    background: linear-gradient(180deg, #121212 0%, rgba(76, 175, 80, 0.03) 50%, #121212 100%) !important;
+    
+    .section-header {
+      h2 {
+        color: var(--text-primary) !important;
+      }
+      
+      p {
+        color: var(--text-secondary) !important;
+      }
+    }
+  }
+
+  .land-card {
+    background: var(--card-bg) !important;
+    
+    &:hover {
+      background: var(--card-bg-hover) !important;
+    }
+    
+    h3, h4 {
+      color: var(--text-primary) !important;
+    }
+    
+    p, span {
+      color: var(--text-secondary) !important;
+    }
+  }
+
+  .testimonials-section {
+    background: var(--cta-gradient) !important;
+  }
+
+  .testimonial-card {
+    background: rgba(30, 30, 30, 0.4) !important;
+    color: var(--text-primary) !important;
+  }
+
+  .faq-section {
+    background: rgba(76, 175, 80, 0.05) !important;
+    
+    .section-header {
+      h2 {
+        color: var(--text-primary) !important;
+      }
+      
+      p {
+        color: var(--text-secondary) !important;
+      }
+    }
+  }
+
+  .faq-card, .faq-accordion mat-expansion-panel {
+    background: var(--card-bg) !important;
+    
+    mat-panel-title {
+      color: var(--text-primary) !important;
+    }
+    
+    p {
+      color: var(--text-secondary) !important;
+    }
+  }
+
+  .cta-section {
+    background: var(--cta-gradient) !important;
+  }
+
+  .scroll-to-top {
+    background: #2c5f2d !important;
+    
+    &:hover {
+      background: #3d7a3e !important;
+    }
+  }
+  
+  // Material Expansion Panel Dark Mode
+  .mat-expansion-panel {
+    background-color: var(--card-bg) !important;
+    color: var(--text-primary) !important;
+  }
+  
+  .mat-expansion-panel-header-title,
+  .mat-expansion-panel-header-description {
+    color: var(--text-primary) !important;
+  }
+  
+  .mat-expansion-panel-body {
+    background-color: var(--card-bg) !important;
+  }
+  
+  // Auth Pages Dark Mode
+  .auth-container {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0d0d0d 100%) !important;
+  }
+  
+  .auth-card {
+    background: rgba(30, 30, 30, 0.95) !important;
+    color: var(--text-primary) !important;
+    
+    .auth-header h2 {
+      color: var(--text-primary) !important;
+    }
+    
+    p {
+      color: var(--text-secondary) !important;
+    }
+  }
+  
+  .role-card {
+    background: var(--card-bg) !important;
+    border-color: var(--border-color) !important;
+    
+    h4 {
+      color: var(--text-primary) !important;
+    }
+    
+    p {
+      color: var(--text-secondary) !important;
+    }
+    
+    &:hover {
+      background: var(--card-bg-hover) !important;
+      border-color: #4CAF50 !important;
+    }
+    
+    &.selected {
+      background: rgba(76, 175, 80, 0.15) !important;
+      border-color: #4CAF50 !important;
+    }
+  }
+  
+  .terms-error {
+    background: rgba(211, 47, 47, 0.1) !important;
+    color: #f44336 !important;
+  }
+  
+  // Browse Lands Page Dark Mode
+  .browse-container {
+    .page-header {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.08), rgba(255, 111, 0, 0.08)) !important;
+      border-color: rgba(76, 175, 80, 0.2) !important;
+      
+      h1 {
+        color: var(--text-primary) !important;
+      }
+      
+      p {
+        color: var(--text-secondary) !important;
+      }
+    }
+  }
+  
+  .filters-sidebar {
+    mat-card {
+      background: var(--card-bg) !important;
+      border-color: rgba(76, 175, 80, 0.2) !important;
+      
+      mat-card-header {
+        background: linear-gradient(135deg, rgba(76, 175, 80, 0.12), rgba(255, 111, 0, 0.12)) !important;
+      }
+    }
+    
+    .filter-panel {
+      background: var(--card-bg) !important;
+      border-color: rgba(76, 175, 80, 0.2) !important;
+      
+      &:hover {
+        border-color: rgba(76, 175, 80, 0.3) !important;
+      }
+      
+      mat-expansion-panel-header {
+        &:hover {
+          background: rgba(76, 175, 80, 0.05) !important;
+        }
+      }
+    }
+    
+    .checkboxes mat-checkbox {
+      border-color: rgba(76, 175, 80, 0.15) !important;
+      
+      &:hover {
+        background: rgba(76, 175, 80, 0.05) !important;
+        border-color: rgba(76, 175, 80, 0.25) !important;
+      }
+    }
+  }
+  
+  .land-card {
+    background: var(--card-bg) !important;
+    
+    &:hover {
+      background: var(--card-bg-hover) !important;
+    }
+    
+    h3 {
+      color: var(--text-primary) !important;
+    }
+    
+    .description {
+      color: var(--text-secondary) !important;
+    }
+    
+    .detail-item {
+      color: var(--text-secondary) !important;
+      
+      &:hover {
+        color: var(--text-primary) !important;
+      }
+    }
+    
+    mat-card-actions {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.04), rgba(255, 111, 0, 0.04)) !important;
+    }
+  }
+  
+  // Request Land Page Dark Mode
+  .request-container {
+    .page-header {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.12), rgba(255, 111, 0, 0.12)) !important;
+      border-color: rgba(76, 175, 80, 0.25) !important;
+      
+      h1 {
+        color: var(--text-primary) !important;
+      }
+      
+      p {
+        color: var(--text-secondary) !important;
+      }
+    }
+  }
+  
+  .form-card {
+    background: var(--card-bg) !important;
+    border-color: rgba(76, 175, 80, 0.2) !important;
+    
+    &:hover {
+      border-color: rgba(76, 175, 80, 0.3) !important;
+    }
+    
+    mat-card-header {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.12), rgba(255, 111, 0, 0.12)) !important;
+    }
+    
+    mat-card-actions {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.04), rgba(255, 111, 0, 0.04)) !important;
+    }
+  }
+  
+  .land-summary {
+    background: var(--card-bg) !important;
+    border-color: rgba(76, 175, 80, 0.2) !important;
+    
+    &:hover {
+      border-color: rgba(76, 175, 80, 0.3) !important;
+    }
+    
+    mat-card-header {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.12), rgba(255, 111, 0, 0.12)) !important;
+    }
+    
+    h3 {
+      color: var(--text-primary) !important;
+    }
+    
+    .info-list {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.05), rgba(255, 111, 0, 0.05)) !important;
+      border-color: rgba(76, 175, 80, 0.15) !important;
+      
+      .info-item {
+        color: var(--text-secondary) !important;
+        
+        &:hover {
+          background: rgba(76, 175, 80, 0.08) !important;
+        }
+      }
+    }
+    
+    mat-card-actions {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.04), rgba(255, 111, 0, 0.04)) !important;
+    }
+  }
+  
+  .tips-card {
+    background: var(--card-bg) !important;
+    border-color: rgba(33, 150, 243, 0.3) !important;
+    
+    &:hover {
+      border-color: rgba(33, 150, 243, 0.4) !important;
+    }
+    
+    mat-card-header {
+      background: linear-gradient(135deg, rgba(33, 150, 243, 0.12), rgba(33, 150, 243, 0.08)) !important;
+    }
+    
+    li {
+      color: var(--text-secondary) !important;
+      
+      &:hover {
+        color: var(--text-primary) !important;
+      }
+    }
+  }
+  
+  // Land Details Page Dark Mode Enhancements
+  .details-container {
+    .gallery-card {
+      background: var(--card-bg) !important;
+      border-color: rgba(76, 175, 80, 0.2) !important;
+    }
+    
+    .info-card,
+    .features-card,
+    .map-card,
+    .additional-features,
+    .documents-card {
+      background: var(--card-bg) !important;
+      border-color: rgba(76, 175, 80, 0.15) !important;
+      
+      &:hover {
+        border-color: rgba(76, 175, 80, 0.25) !important;
+      }
+      
+      h1, h2, h3 {
+        color: var(--text-primary) !important;
+      }
+    }
+    
+    .price-section {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.15), rgba(76, 175, 80, 0.1)) !important;
+      border-color: rgba(76, 175, 80, 0.3) !important;
+    }
+    
+    .description {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.04), rgba(255, 111, 0, 0.04)) !important;
+      color: var(--text-secondary) !important;
+    }
+    
+    .feature-item {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.08), rgba(255, 111, 0, 0.08)) !important;
+      border-color: rgba(76, 175, 80, 0.15) !important;
+      
+      &:hover {
+        background: linear-gradient(135deg, rgba(76, 175, 80, 0.12), rgba(255, 111, 0, 0.12)) !important;
+        border-color: rgba(76, 175, 80, 0.3) !important;
+      }
+    }
+    
+    .action-card {
+      background: var(--card-bg) !important;
+      border-color: rgba(76, 175, 80, 0.2) !important;
+      
+      &:hover {
+        border-color: rgba(76, 175, 80, 0.3) !important;
+      }
+      
+      .owner-details,
+      .stat {
+        background: rgba(76, 175, 80, 0.08) !important;
+        
+        &:hover {
+          background: rgba(76, 175, 80, 0.12) !important;
+        }
+      }
+    }
+  }
+}

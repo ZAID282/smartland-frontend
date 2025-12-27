@@ -1,0 +1,115 @@
+@import 'src/assets/styles/variables';
+@import 'src/assets/styles/mixins';
+
+.pending-lands-container {
+  padding: $spacing-lg;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.page-header {
+  @include flex-between;
+  margin-bottom: $spacing-xl;
+
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-md;
+    align-items: flex-start;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: $spacing-xs;
+    color: $text-primary;
+  }
+
+  p {
+    color: $text-secondary;
+    margin: 0;
+  }
+
+  mat-chip {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+  }
+}
+
+.table-card {
+  overflow: hidden;
+
+  .table-container {
+    overflow-x: auto;
+    @include custom-scrollbar;
+  }
+
+  .lands-table {
+    width: 100%;
+    min-width: 1200px;
+
+    th {
+      font-weight: 600;
+      color: $text-primary;
+      background-color: $background;
+    }
+
+    .land-thumbnail {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: $border-radius;
+    }
+
+    .title-cell {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-xs;
+
+      .land-title {
+        font-weight: 600;
+        color: $text-primary;
+      }
+
+      .type-chip {
+        font-size: 0.75rem;
+        height: 24px;
+        align-self: flex-start;
+      }
+    }
+
+    .location-cell {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+
+      mat-icon {
+        font-size: 18px;
+        width: 18px;
+        height: 18px;
+        color: $primary;
+      }
+    }
+
+    .price {
+      font-weight: 600;
+      color: $primary;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: $spacing-xs;
+    }
+
+    .table-row {
+      transition: background-color $transition-base;
+
+      &:hover {
+        background-color: rgba($primary, 0.05);
+      }
+    }
+  }
+}

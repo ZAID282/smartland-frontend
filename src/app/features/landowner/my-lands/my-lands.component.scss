@@ -1,0 +1,273 @@
+@import 'src/assets/styles/variables';
+@import 'src/assets/styles/mixins';
+
+.my-lands-container {
+  padding: $spacing-lg;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.page-header {
+  @include flex-between;
+  margin-bottom: $spacing-xl;
+
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-md;
+    align-items: flex-start;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: $spacing-xs;
+    color: $text-primary;
+  }
+
+  p {
+    color: $text-secondary;
+    margin: 0;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: $spacing-sm;
+    align-items: center;
+
+    @include mobile {
+      width: 100%;
+
+      button:not([mat-icon-button]) {
+        flex: 1;
+      }
+    }
+  }
+}
+
+.filter-chips {
+  margin-bottom: $spacing-xl;
+
+  mat-chip-set {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+
+  mat-chip {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+
+    .count {
+      margin-left: $spacing-xs;
+      font-weight: 600;
+    }
+  }
+}
+
+.lands-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: $spacing-lg;
+
+  @include mobile {
+    grid-template-columns: 1fr;
+  }
+
+  .land-card {
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $shadow-lg;
+    }
+
+    img {
+      height: 200px;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    mat-card-content {
+      padding: $spacing-md;
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: $spacing-sm;
+        margin-bottom: $spacing-md;
+
+        h3 {
+          flex: 1;
+          @include text-ellipsis(2);
+          margin: 0;
+          color: $text-primary;
+        }
+
+        .status-chip {
+          display: flex;
+          align-items: center;
+          gap: $spacing-xs;
+
+          mat-icon {
+            font-size: 16px;
+            width: 16px;
+            height: 16px;
+          }
+        }
+      }
+
+      .land-info {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-sm;
+        margin-bottom: $spacing-md;
+
+        .info-item {
+          display: flex;
+          align-items: center;
+          gap: $spacing-xs;
+          color: $text-secondary;
+          font-size: 0.875rem;
+
+          mat-icon {
+            font-size: 18px;
+            width: 18px;
+            height: 18px;
+            color: $primary;
+          }
+
+          .price {
+            color: $primary;
+            font-weight: 600;
+            font-size: 1rem;
+          }
+        }
+      }
+
+      .land-meta {
+        display: flex;
+        justify-content: space-between;
+        padding-top: $spacing-md;
+        border-top: 1px solid $border-color;
+        margin-bottom: $spacing-md;
+
+        .meta-item {
+          display: flex;
+          align-items: center;
+          gap: $spacing-xs;
+          color: $text-secondary;
+          font-size: 0.75rem;
+
+          mat-icon {
+            font-size: 16px;
+            width: 16px;
+            height: 16px;
+          }
+        }
+      }
+
+      .status-message {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        padding: $spacing-sm;
+        background-color: rgba($danger, 0.1);
+        border-radius: $border-radius-sm;
+        color: $danger;
+        font-size: 0.875rem;
+        margin-bottom: $spacing-md;
+
+        mat-icon {
+          font-size: 18px;
+          width: 18px;
+          height: 18px;
+        }
+
+        &.success {
+          background-color: rgba($success, 0.1);
+          color: $success;
+        }
+      }
+    }
+
+    mat-card-actions {
+      padding: $spacing-md;
+      border-top: 1px solid $border-color;
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+    }
+  }
+}
+
+.table-card {
+  overflow: hidden;
+
+  .table-container {
+    overflow-x: auto;
+    @include custom-scrollbar;
+  }
+
+  .lands-table {
+    width: 100%;
+    min-width: 900px;
+
+    th {
+      font-weight: 600;
+      color: $text-primary;
+      background-color: $background;
+    }
+
+    .table-image {
+      width: 60px;
+      height: 60px;
+      object-fit: cover;
+      border-radius: $border-radius;
+    }
+
+    .title-cell {
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-xs;
+
+      .land-title {
+        font-weight: 600;
+        color: $text-primary;
+      }
+
+      .land-location {
+        display: flex;
+        align-items: center;
+        gap: $spacing-xs;
+        font-size: 0.875rem;
+        color: $text-secondary;
+
+        mat-icon {
+          font-size: 16px;
+          width: 16px;
+          height: 16px;
+        }
+      }
+    }
+
+    .price {
+      font-weight: 600;
+      color: $primary;
+    }
+
+    .table-row {
+      transition: background-color $transition-base;
+
+      &:hover {
+        background-color: rgba($primary, 0.05);
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+@import 'src/assets/styles/variables';
+@import 'src/assets/styles/mixins';
+
+.pending-requests-container {
+  padding: $spacing-lg;
+  max-width: 1600px;
+  margin: 0 auto;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.page-header {
+  @include flex-between;
+  margin-bottom: $spacing-xl;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: $spacing-xs;
+    color: $text-primary;
+  }
+
+  p {
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.table-card {
+  overflow: hidden;
+
+  .table-container {
+    overflow-x: auto;
+    @include custom-scrollbar;
+  }
+
+  .requests-table {
+    width: 100%;
+    min-width: 1000px;
+
+    th {
+      font-weight: 600;
+      color: $text-primary;
+      background-color: $background;
+    }
+
+    .price {
+      font-weight: 600;
+      color: $primary;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: $spacing-xs;
+    }
+
+    .table-row {
+      transition: background-color $transition-base;
+
+      &:hover {
+        background-color: rgba($primary, 0.05);
+      }
+    }
+  }
+}

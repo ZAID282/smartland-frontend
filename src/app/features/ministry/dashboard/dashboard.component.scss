@@ -1,0 +1,101 @@
+@import 'src/assets/styles/variables';
+@import 'src/assets/styles/mixins';
+
+.ministry-dashboard {
+  padding: $spacing-lg;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.dashboard-header {
+  margin-bottom: $spacing-xl;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: $spacing-xs;
+    color: $text-primary;
+  }
+
+  p {
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: $spacing-lg;
+  margin-bottom: $spacing-xl;
+
+  .stat-card {
+    display: flex;
+    align-items: center;
+    gap: $spacing-lg;
+    padding: $spacing-xl;
+    cursor: pointer;
+    transition: all $transition-base;
+
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $shadow-lg;
+    }
+
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+    }
+
+    &.primary mat-icon { color: $primary; }
+    &.success mat-icon { color: $success; }
+    &.warning mat-icon { color: $warning; }
+    &.info mat-icon { color: $info; }
+
+    .stat-content {
+      h3 {
+        font-size: 2rem;
+        margin: 0 0 $spacing-xs 0;
+        color: $text-primary;
+      }
+
+      p {
+        margin: 0;
+        color: $text-secondary;
+      }
+    }
+  }
+}
+
+.quick-actions {
+  padding: $spacing-xl;
+
+  h2 {
+    margin-bottom: $spacing-lg;
+    color: $text-primary;
+  }
+
+  .actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $spacing-md;
+
+    button {
+      padding: $spacing-lg;
+      height: auto;
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-sm;
+
+      mat-icon {
+        font-size: 32px;
+        width: 32px;
+        height: 32px;
+      }
+    }
+  }
+}

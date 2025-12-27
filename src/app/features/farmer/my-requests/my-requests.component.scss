@@ -1,0 +1,134 @@
+@import 'src/assets/styles/variables';
+@import 'src/assets/styles/mixins';
+
+.requests-container {
+  padding: $spacing-lg;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.page-header {
+  @include flex-between;
+  margin-bottom: $spacing-xl;
+
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-md;
+    align-items: flex-start;
+
+    button {
+      width: 100%;
+    }
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: $spacing-xs;
+    color: $text-primary;
+  }
+
+  p {
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.filter-chips {
+  margin-bottom: $spacing-xl;
+
+  mat-chip-set {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+
+  mat-chip {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+
+    .count {
+      margin-left: $spacing-xs;
+      font-weight: 600;
+    }
+  }
+}
+
+.table-card {
+  overflow: hidden;
+
+  .table-container {
+    overflow-x: auto;
+    @include custom-scrollbar;
+  }
+
+  .requests-table {
+    width: 100%;
+    min-width: 900px;
+
+    th {
+      font-weight: 600;
+      color: $text-primary;
+      background-color: $background;
+    }
+
+    .land-cell {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+      padding: $spacing-sm 0;
+
+      img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: $border-radius;
+      }
+
+      .land-info {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-xs;
+
+        .land-title {
+          font-weight: 600;
+          color: $text-primary;
+          @include text-ellipsis(1);
+        }
+
+        .land-location {
+          display: flex;
+          align-items: center;
+          gap: $spacing-xs;
+          font-size: 0.875rem;
+          color: $text-secondary;
+
+          mat-icon {
+            font-size: 16px;
+            width: 16px;
+            height: 16px;
+          }
+        }
+      }
+    }
+
+    .price {
+      font-weight: 600;
+      color: $primary;
+    }
+
+    .table-row {
+      cursor: pointer;
+      transition: background-color $transition-base;
+
+      &:hover {
+        background-color: rgba($primary, 0.05);
+      }
+    }
+  }
+}

@@ -1,0 +1,85 @@
+@import 'src/assets/styles/variables';
+@import 'src/assets/styles/mixins';
+
+.roles-container {
+  padding: $spacing-lg;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.page-header {
+  margin-bottom: $spacing-xl;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: $spacing-xs;
+    color: $text-primary;
+  }
+
+  p {
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: $spacing-xl;
+
+  .role-card {
+    mat-card-header {
+      margin-bottom: $spacing-lg;
+
+      mat-card-title {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        font-size: 1.25rem;
+
+        mat-icon {
+          color: $primary;
+        }
+      }
+    }
+
+    mat-card-content {
+      h4 {
+        margin-bottom: $spacing-md;
+        color: $text-secondary;
+        font-size: 0.875rem;
+        text-transform: uppercase;
+      }
+
+      .permissions-list {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-md;
+
+        .permission-item {
+          display: flex;
+          align-items: center;
+          gap: $spacing-sm;
+          padding: $spacing-sm;
+          background: $background;
+          border-radius: $border-radius-sm;
+
+          mat-icon {
+            font-size: 20px;
+            width: 20px;
+            height: 20px;
+          }
+
+          span {
+            color: $text-primary;
+            font-size: 0.875rem;
+          }
+        }
+      }
+    }
+  }
+}

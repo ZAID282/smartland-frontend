@@ -1,0 +1,9 @@
+<div class="app-wrapper">
+  <app-header *ngIf="showHeader"></app-header>
+  
+  <main class="app-content">
+    <router-outlet></router-outlet>
+  </main>
+  
+  <app-footer *ngIf="showFooter"></app-footer>
+</div>

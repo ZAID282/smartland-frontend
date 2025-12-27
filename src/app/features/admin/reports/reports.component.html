@@ -1,0 +1,139 @@
+<div class="reports-container">
+  <div class="page-header">
+    <div>
+      <h1>{{ 'ADMIN.REPORTS' | translate }}</h1>
+      <p>{{ 'ADMIN.REPORTS_SUBTITLE' | translate }}</p>
+    </div>
+    <div class="header-actions">
+      <button mat-raised-button color="primary" (click)="exportReport('pdf')">
+        <mat-icon>picture_as_pdf</mat-icon>
+        {{ 'ADMIN.EXPORT_PDF' | translate }}
+      </button>
+      <button mat-button (click)="printReport()">
+        <mat-icon>print</mat-icon>
+        {{ 'ADMIN.PRINT' | translate }}
+      </button>
+    </div>
+  </div>
+
+  <app-loading *ngIf="loading"></app-loading>
+
+  <div *ngIf="!loading" class="reports-content">
+    <!-- Report Type Selector -->
+    <mat-card class="selector-card">
+      <mat-button-toggle-group [(value)]="selectedReport" class="report-toggle">
+        <mat-button-toggle value="overview">
+          <mat-icon>dashboard</mat-icon>
+          {{ 'ADMIN.OVERVIEW' | translate }}
+        </mat-button-toggle>
+        <mat-button-toggle value="lands">
+          <mat-icon>landscape</mat-icon>
+          {{ 'ADMIN.LANDS_REPORT' | translate }}
+        </mat-button-toggle>
+        <mat-button-toggle value="requests">
+          <mat-icon>assignment</mat-icon>
+          {{ 'ADMIN.REQUESTS_REPORT' | translate }}
+        </mat-button-toggle>
+        <mat-button-toggle value="users">
+          <mat-icon>people</mat-icon>
+          {{ 'ADMIN.USERS_REPORT' | translate }}
+        </mat-button-toggle>
+      </mat-button-toggle-group>
+    </mat-card>
+
+    <!-- Overview Report -->
+    <div *ngIf="selectedReport === 'overview'" class="report-section">
+      <mat-card class="report-card">
+        <mat-card-header>
+          <mat-card-title>{{ 'ADMIN.SYSTEM_OVERVIEW' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="overview-grid">
+            <div class="overview-item">
+              <h3>{{ 'ADMIN.TOTAL_LANDS' | translate }}</h3>
+              <p class="big-number">{{ totalLands }}</p>
+            </div>
+            <div class="overview-item">
+              <h3>{{ 'ADMIN.TOTAL_REQUESTS' | translate }}</h3>
+              <p class="big-number">{{ totalRequests }}</p>
+            </div>
+            <div class="overview-item">
+              <h3>{{ 'ADMIN.ACTIVE_USERS' | translate }}</h3>
+              <p class="big-number">{{ activeUsers }}</p>
+            </div>
+            <div class="overview-item">
+              <h3>{{ 'ADMIN.SUCCESS_RATE' | translate }}</h3>
+              <p class="big-number">87%</p>
+            </div>
+          </div>
+        </mat-card-content>
+      </mat-card>
+
+      <mat-card class="report-card">
+        <mat-card-header>
+          <mat-card-title>{{ 'ADMIN.MONTHLY_TRENDS' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <div class="chart-placeholder">
+            <mat-icon>show_chart</mat-icon>
+            <p>{{ 'ADMIN.CHART_PLACEHOLDER' | translate }}</p>
+          </div>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Lands Report -->
+    <div *ngIf="selectedReport === 'lands'" class="report-section">
+      <mat-card class="report-card">
+        <mat-card-header>
+          <mat-card-title>{{ 'ADMIN.LANDS_BY_GOVERNORATE' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>{{ 'LAND.GOVERNORATE' | translate }}</th>
+                <th>{{ 'ADMIN.COUNT' | translate }}</th>
+                <th>{{ 'ADMIN.PERCENTAGE' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of landsByGovernorate">
+                <td>{{ item.name }}</td>
+                <td>{{ item.value }}</td>
+                <td>{{ getPercentage(item.value, totalLands) }}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </mat-card-content>
+      </mat-card>
+    </div>
+
+    <!-- Requests Report -->
+    <div *ngIf="selectedReport === 'requests'" class="report-section">
+      <mat-card class="report-card">
+        <mat-card-header>
+          <mat-card-title>{{ 'ADMIN.REQUESTS_BY_STATUS' | translate }}</mat-card-title>
+        </mat-card-header>
+        <mat-card-content>
+          <table class="report-table">
+            <thead>
+              <tr>
+                <th>{{ 'COMMON.STATUS' | translate }}</th>
+                <th>{{ 'ADMIN.COUNT' | translate }}</th>
+                <th>{{ 'ADMIN.PERCENTAGE' | translate }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item of requestsByStatus">
+                <td>{{ item.name }}</td>
+                <td>{{ item.value }}</td>
+                <td>{{ getPercentage(item.value, totalRequests) }}%</td>
+              </tr>
+            </tbody>
+          </table>
+        </mat-card-content>
+      </mat-card>
+    </div>
+  </div>
+</div>

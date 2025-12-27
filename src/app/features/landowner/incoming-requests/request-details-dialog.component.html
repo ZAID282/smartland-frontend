@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>{{ 'REQUEST.REQUEST_DETAILS' | translate }}</h2>
+<mat-dialog-content>
+  <div class="details-grid">
+    <div class="detail-item">
+      <span class="label">{{ 'REQUEST.FARMER' | translate }}:</span>
+      <span class="value">{{ data.farmer?.name | localize }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">{{ 'LAND.LAND' | translate }}:</span>
+      <span class="value">{{ data.land?.title | localize }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">{{ 'REQUEST.REQUEST_TYPE' | translate }}:</span>
+      <span class="value">{{ 'LAND.PRICE_TYPES.' + data.requestType.toUpperCase() | translate }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">{{ 'REQUEST.DURATION_MONTHS' | translate }}:</span>
+      <span class="value">{{ data.duration }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="label">{{ 'REQUEST.PROPOSED_PRICE' | translate }}:</span>
+      <span class="value">{{ data.proposedPrice | number }} {{ 'COMMON.JOD' | translate }}</span>
+    </div>
+    <div class="detail-item full-width">
+      <span class="label">{{ 'REQUEST.BUSINESS_PLAN' | translate }}:</span>
+      <p class="value">{{ data.businessPlan | localize }}</p>
+    </div>
+    <div class="detail-item full-width">
+      <span class="label">{{ 'REQUEST.EXPERIENCE' | translate }}:</span>
+      <p class="value">{{ data.experience }}</p>
+    </div>
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button mat-dialog-close>{{ 'COMMON.CLOSE' | translate }}</button>
+</mat-dialog-actions>

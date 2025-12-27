@@ -1,0 +1,143 @@
+@import 'src/assets/styles/variables';
+@import 'src/assets/styles/mixins';
+
+.reports-container {
+  padding: $spacing-lg;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.page-header {
+  @include flex-between;
+  margin-bottom: $spacing-xl;
+
+  @include mobile {
+    flex-direction: column;
+    gap: $spacing-md;
+    align-items: flex-start;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: $spacing-xs;
+    color: $text-primary;
+  }
+
+  p {
+    color: $text-secondary;
+    margin: 0;
+  }
+
+  .header-actions {
+    display: flex;
+    gap: $spacing-sm;
+  }
+}
+
+.selector-card {
+  margin-bottom: $spacing-xl;
+  padding: $spacing-lg;
+
+  .report-toggle {
+    width: 100%;
+
+    mat-button-toggle {
+      flex: 1;
+    }
+  }
+}
+
+.report-section {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xl;
+}
+
+.report-card {
+  mat-card-header {
+    margin-bottom: $spacing-lg;
+  }
+
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $spacing-lg;
+
+    .overview-item {
+      text-align: center;
+      padding: $spacing-lg;
+      background: $background;
+      border-radius: $border-radius;
+
+      h3 {
+        font-size: 0.875rem;
+        color: $text-secondary;
+        margin-bottom: $spacing-md;
+        text-transform: uppercase;
+      }
+
+      .big-number {
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: $primary;
+        margin: 0;
+      }
+    }
+  }
+
+  .chart-placeholder {
+    @include flex-center;
+    flex-direction: column;
+    min-height: 300px;
+    background: $background;
+    border-radius: $border-radius;
+    gap: $spacing-md;
+
+    mat-icon {
+      font-size: 64px;
+      width: 64px;
+      height: 64px;
+      color: $text-hint;
+    }
+
+    p {
+      color: $text-secondary;
+    }
+  }
+
+  .report-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead {
+      background: $background;
+
+      th {
+        padding: $spacing-md;
+        text-align: left;
+        font-weight: 600;
+        color: $text-primary;
+        border-bottom: 2px solid $border-color;
+      }
+    }
+
+    tbody {
+      tr {
+        border-bottom: 1px solid $border-color;
+
+        &:hover {
+          background: rgba($primary, 0.05);
+        }
+
+        td {
+          padding: $spacing-md;
+          color: $text-secondary;
+        }
+      }
+    }
+  }
+}

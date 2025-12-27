@@ -1,0 +1,23 @@
+@import 'src/assets/styles/variables';
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-xl;
+
+  &.loading-small {
+    padding: $spacing-md;
+  }
+
+  &.loading-large {
+    min-height: 400px;
+  }
+
+  .loading-message {
+    margin-top: $spacing-md;
+    color: $text-secondary;
+    font-weight: 500;
+  }
+}

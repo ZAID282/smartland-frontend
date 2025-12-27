@@ -1,0 +1,28 @@
+<div class="roles-container">
+  <div class="page-header">
+    <div>
+      <h1>{{ 'ADMIN.ROLES_PERMISSIONS' | translate }}</h1>
+      <p>{{ 'ADMIN.ROLES_SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+
+  <div class="roles-grid">
+    <mat-card class="role-card" *ngFor="let role of roles">
+      <mat-card-header>
+        <mat-card-title>
+          <mat-icon>security</mat-icon>
+          {{ 'ROLES.' + role.name.toUpperCase() | translate }}
+        </mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <h4>{{ 'ADMIN.PERMISSIONS' | translate }}</h4>
+        <div class="permissions-list">
+          <div class="permission-item" *ngFor="let permission of role.permissions">
+            <mat-icon color="primary">check_circle</mat-icon>
+            <span>{{ 'PERMISSIONS.' + permission.toUpperCase() | translate }}</span>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

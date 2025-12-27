@@ -1,0 +1,163 @@
+<div class="auth-container">
+  <div class="auth-card">
+    <!-- Header -->
+    <div class="auth-header">
+      <mat-icon class="auth-icon">how_to_reg</mat-icon>
+      <h1>{{ 'AUTH.REGISTER_TITLE' | translate }}</h1>
+      <p>{{ 'AUTH.REGISTER_SUBTITLE' | translate }}</p>
+    </div>
+
+    <!-- Register Form -->
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="auth-form">
+      
+      <!-- Role Selection -->
+      <div class="role-selection" *ngIf="!selectedRole">
+        <p class="section-title">{{ 'AUTH.SELECT_ROLE' | translate }}</p>
+        <div class="role-cards">
+          <div class="role-card" *ngFor="let role of roles" (click)="selectRole(role.value)"
+               [class.selected]="selectedRole === role.value">
+            <mat-icon>{{ role.icon }}</mat-icon>
+            <h3>{{ role.label | translate }}</h3>
+            <p>{{ role.description | translate }}</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Form Fields (shown after role selection) -->
+      <div *ngIf="selectedRole">
+        
+        <!-- Selected Role Display -->
+        <div class="selected-role-badge">
+          <mat-chip color="primary" selected>
+            {{ 'ROLES.' + selectedRole.toUpperCase() | translate }}
+          </mat-chip>
+          <button mat-icon-button type="button" (click)="selectedRole = null" 
+                  matTooltip="{{ 'COMMON.CHANGE' | translate }}">
+            <mat-icon>edit</mat-icon>
+          </button>
+        </div>
+
+        <!-- Email -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'AUTH.EMAIL' | translate }}</mat-label>
+          <input matInput type="email" formControlName="email" autocomplete="email" dir="ltr">
+          <mat-icon matPrefix>email</mat-icon>
+          <mat-error *ngIf="registerForm.get('email')?.hasError('required')">
+            {{ 'VALIDATION.REQUIRED' | translate }}
+          </mat-error>
+          <mat-error *ngIf="registerForm.get('email')?.hasError('email')">
+            {{ 'VALIDATION.EMAIL' | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Name in Arabic -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'AUTH.FULL_NAME_AR' | translate }}</mat-label>
+          <input matInput formControlName="nameAr">
+          <mat-icon matPrefix>person</mat-icon>
+          <mat-error *ngIf="registerForm.get('nameAr')?.hasError('required')">
+            {{ 'VALIDATION.REQUIRED' | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Name in English -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'AUTH.FULL_NAME_EN' | translate }}</mat-label>
+          <input matInput formControlName="nameEn">
+          <mat-icon matPrefix>person_outline</mat-icon>
+          <mat-error *ngIf="registerForm.get('nameEn')?.hasError('required')">
+            {{ 'VALIDATION.REQUIRED' | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- National ID -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'AUTH.NATIONAL_ID' | translate }}</mat-label>
+          <input matInput formControlName="nationalId" maxlength="10" type="tel">
+          <mat-icon matPrefix>badge</mat-icon>
+          <mat-hint>10 {{ 'AUTH.DIGITS' | translate }}</mat-hint>
+          <mat-error *ngIf="registerForm.get('nationalId')?.hasError('required')">
+            {{ 'VALIDATION.REQUIRED' | translate }}
+          </mat-error>
+          <mat-error *ngIf="registerForm.get('nationalId')?.hasError('pattern')">
+            {{ 'VALIDATION.NATIONAL_ID' | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Phone -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'AUTH.PHONE' | translate }}</mat-label>
+          <input matInput formControlName="phone" type="tel" dir="ltr">
+          <mat-icon matPrefix>phone</mat-icon>
+          <mat-hint>07XXXXXXXX</mat-hint>
+          <mat-error *ngIf="registerForm.get('phone')?.hasError('required')">
+            {{ 'VALIDATION.REQUIRED' | translate }}
+          </mat-error>
+          <mat-error *ngIf="registerForm.get('phone')?.hasError('pattern')">
+            {{ 'VALIDATION.PHONE' | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Password -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'AUTH.PASSWORD' | translate }}</mat-label>
+          <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" autocomplete="new-password" dir="ltr">
+          <mat-icon matPrefix>lock</mat-icon>
+          <button mat-icon-button matSuffix type="button" (click)="hidePassword = !hidePassword" [attr.aria-label]="'AUTH.SHOW_PASSWORD' | translate">
+            <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-hint>{{ 'VALIDATION.MIN_LENGTH' | translate: {min: 6} }}</mat-hint>
+          <mat-error *ngIf="registerForm.get('password')?.hasError('required')">
+            {{ 'VALIDATION.REQUIRED' | translate }}
+          </mat-error>
+          <mat-error *ngIf="registerForm.get('password')?.hasError('minlength')">
+            {{ 'VALIDATION.MIN_LENGTH' | translate: {min: 6} }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Confirm Password -->
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'AUTH.CONFIRM_PASSWORD' | translate }}</mat-label>
+          <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" formControlName="confirmPassword" autocomplete="new-password" dir="ltr">
+          <mat-icon matPrefix>lock_outline</mat-icon>
+          <button mat-icon-button matSuffix type="button" (click)="hideConfirmPassword = !hideConfirmPassword" [attr.aria-label]="'AUTH.SHOW_PASSWORD' | translate">
+            <mat-icon>{{ hideConfirmPassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+          <mat-error *ngIf="registerForm.get('confirmPassword')?.hasError('required')">
+            {{ 'VALIDATION.REQUIRED' | translate }}
+          </mat-error>
+          <mat-error *ngIf="registerForm.hasError('passwordMismatch') && registerForm.get('confirmPassword')?.touched">
+            {{ 'VALIDATION.PASSWORD_MISMATCH' | translate }}
+          </mat-error>
+        </mat-form-field>
+
+        <!-- Terms & Conditions -->
+        <div class="terms-checkbox">
+          <mat-checkbox formControlName="agreedToTerms">
+            {{ 'AUTH.AGREE_TO' | translate }}
+            <a href="/terms" target="_blank" (click)="$event.stopPropagation()">{{ 'AUTH.TERMS' | translate }}</a>
+          </mat-checkbox>
+          <div class="terms-error" *ngIf="registerForm.get('agreedToTerms')?.touched && registerForm.get('agreedToTerms')?.hasError('required')">
+            <mat-icon>error</mat-icon>
+            <span>{{ 'VALIDATION.TERMS_REQUIRED' | translate }}</span>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <button mat-raised-button color="primary" type="submit" class="full-width submit-btn"
+                [disabled]="loading || registerForm.invalid">
+          <mat-spinner diameter="20" *ngIf="loading"></mat-spinner>
+          <span *ngIf="!loading">{{ 'AUTH.REGISTER_TITLE' | translate }}</span>
+        </button>
+      </div>
+    </form>
+
+    <!-- Login Link -->
+    <div class="auth-footer">
+      <p>
+        {{ 'AUTH.HAVE_ACCOUNT' | translate }}
+        <a routerLink="/auth/login">{{ 'AUTH.LOGIN_NOW' | translate }}</a>
+      </p>
+    </div>
+  </div>
+</div>

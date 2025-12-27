@@ -1,0 +1,179 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="dashboard-header">
+    <div>
+      <h1>{{ 'DASHBOARD.WELCOME' | translate }}, {{ authService.currentUserValue?.name | localize }}!</h1>
+      <p>{{ 'LANDOWNER.DASHBOARD_SUBTITLE' | translate }}</p>
+    </div>
+    <button mat-raised-button color="primary" (click)="addLand()">
+      <mat-icon>add</mat-icon>
+      {{ 'LAND.ADD_LAND' | translate }}
+    </button>
+  </div>
+
+  <!-- Loading -->
+  <app-loading *ngIf="loading"></app-loading>
+
+  <!-- Dashboard Content -->
+  <div *ngIf="!loading">
+    <!-- Statistics Cards -->
+    <div class="stats-grid">
+      <mat-card class="stat-card primary">
+        <mat-icon>landscape</mat-icon>
+        <div class="stat-content">
+          <h3>{{ stats.totalLands }}</h3>
+          <p>{{ 'LAND.MY_LANDS' | translate }}</p>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat-card warning">
+        <mat-icon>pending</mat-icon>
+        <div class="stat-content">
+          <h3>{{ stats.pendingLands }}</h3>
+          <p>{{ 'LAND.PENDING_APPROVAL' | translate }}</p>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat-card success">
+        <mat-icon>check_circle</mat-icon>
+        <div class="stat-content">
+          <h3>{{ stats.approvedLands }}</h3>
+          <p>{{ 'LAND.APPROVED_LANDS' | translate }}</p>
+        </div>
+      </mat-card>
+
+      <mat-card class="stat-card info">
+        <mat-icon>mail</mat-icon>
+        <div class="stat-content">
+          <h3>{{ stats.pendingRequests }}</h3>
+          <p>{{ 'REQUEST.PENDING_REQUESTS' | translate }}</p>
+        </div>
+      </mat-card>
+    </div>
+
+    <!-- My Lands -->
+    <mat-card class="section-card">
+      <div class="section-header">
+        <h2>
+          <mat-icon>landscape</mat-icon>
+          {{ 'LAND.MY_LANDS' | translate }}
+        </h2>
+        <button mat-button color="primary" (click)="viewAllLands()">
+          {{ 'COMMON.VIEW_ALL' | translate }}
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+
+      <div class="lands-grid" *ngIf="myLands.length > 0">
+        <mat-card class="land-card" *ngFor="let land of myLands.slice(0, 6)" (click)="viewLand(land.id)">
+          <img mat-card-image [src]="land.images[0] || 'assets/images/placeholder-land.jpg'" 
+               [alt]="land.title | localize">
+          
+          <mat-card-content>
+            <h3>{{ land.title | localize }}</h3>
+            
+            <div class="land-info">
+              <div class="info-item">
+                <mat-icon>place</mat-icon>
+                <span>{{ land.location.city }}</span>
+              </div>
+              <div class="info-item">
+                <mat-icon>straighten</mat-icon>
+                <span>{{ land.area }} {{ 'LAND.DONUM' | translate }}</span>
+              </div>
+            </div>
+
+            <div class="land-status">
+              <mat-chip [color]="getStatusColor(land.status)" selected>
+                {{ 'LAND.STATUS.' + land.status.toUpperCase() | translate }}
+              </mat-chip>
+            </div>
+          </mat-card-content>
+
+          <mat-card-actions>
+            <button mat-button color="primary">
+              <mat-icon>edit</mat-icon>
+              {{ 'COMMON.EDIT' | translate }}
+            </button>
+            <button mat-button>
+              <mat-icon>visibility</mat-icon>
+              {{ 'COMMON.VIEW' | translate }}
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </div>
+
+      <app-empty-state
+        *ngIf="myLands.length === 0"
+        icon="landscape"
+        [title]="'LAND.NO_LANDS' | translate"
+        [message]="'LAND.NO_LANDS_MESSAGE' | translate"
+        [actionLabel]="'LAND.ADD_LAND' | translate"
+        actionIcon="add"
+        (click)="addLand()">
+      </app-empty-state>
+    </mat-card>
+
+    <!-- Incoming Requests -->
+    <mat-card class="section-card">
+      <div class="section-header">
+        <h2>
+          <mat-icon>mail</mat-icon>
+          {{ 'REQUEST.INCOMING_REQUESTS' | translate }}
+        </h2>
+        <button mat-button color="primary" (click)="viewAllRequests()">
+          {{ 'COMMON.VIEW_ALL' | translate }}
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+
+      <div class="requests-table" *ngIf="incomingRequests.length > 0">
+        <table mat-table [dataSource]="incomingRequests.slice(0, 5)">
+          <!-- Farmer Column -->
+          <ng-container matColumnDef="farmer">
+            <th mat-header-cell *matHeaderCellDef>{{ 'REQUEST.FARMER' | translate }}</th>
+            <td mat-cell *matCellDef="let request">
+              {{ request.farmer?.name | localize }}
+            </td>
+          </ng-container>
+
+          <!-- Land Column -->
+          <ng-container matColumnDef="land">
+            <th mat-header-cell *matHeaderCellDef>{{ 'LAND.LAND' | translate }}</th>
+            <td mat-cell *matCellDef="let request">
+              {{ request.land?.title | localize }}
+            </td>
+          </ng-container>
+
+          <!-- Type Column -->
+          <ng-container matColumnDef="type">
+            <th mat-header-cell *matHeaderCellDef>{{ 'REQUEST.REQUEST_TYPE' | translate }}</th>
+            <td mat-cell *matCellDef="let request">
+              {{ 'LAND.PRICE_TYPES.' + request.requestType.toUpperCase() | translate }}
+            </td>
+          </ng-container>
+
+          <!-- Status Column -->
+          <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef>{{ 'COMMON.STATUS' | translate }}</th>
+            <td mat-cell *matCellDef="let request">
+              <mat-chip [color]="getStatusColor(request.status)" selected>
+                {{ 'REQUEST.STATUS.' + request.status.toUpperCase() | translate }}
+              </mat-chip>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="['farmer', 'land', 'type', 'status']"></tr>
+          <tr mat-row *matRowDef="let row; columns: ['farmer', 'land', 'type', 'status']"></tr>
+        </table>
+      </div>
+
+      <app-empty-state
+        *ngIf="incomingRequests.length === 0"
+        icon="mail"
+        [title]="'REQUEST.NO_REQUESTS' | translate"
+        [message]="'REQUEST.NO_REQUESTS_MESSAGE' | translate">
+      </app-empty-state>
+    </mat-card>
+  </div>
+</div>

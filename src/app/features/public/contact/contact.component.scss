@@ -1,0 +1,647 @@
+@import '../../../../assets/styles/variables';
+@import '../../../../assets/styles/mixins';
+
+// Local variables
+$primary-color: $primary-light;
+
+.contact-page {
+  overflow-x: hidden;
+}
+
+// Hero Section
+.hero-section {
+  position: relative;
+  padding: 6rem 2rem 4rem;
+  background: linear-gradient(135deg, #4caf50 0%, #8bc34a 40%, #2196f3 100%);
+  text-align: center;
+  overflow: hidden;
+
+  @include mobile {
+    padding: 4rem 1rem 3rem;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><circle cx="200" cy="100" r="80" fill="rgba(255,255,255,0.1)"/><circle cx="800" cy="400" r="100" fill="rgba(255,255,255,0.1)"/><circle cx="1000" cy="150" r="60" fill="rgba(255,255,255,0.1)"/><circle cx="400" cy="500" r="70" fill="rgba(255,255,255,0.08)"/><circle cx="600" cy="200" r="50" fill="rgba(255,255,255,0.08)"/></svg>') center/cover no-repeat;
+    animation: bgMove 20s ease-in-out infinite;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.1), transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(255, 255, 255, 0.08), transparent 50%);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.15), transparent 70%);
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+
+    .hero-icon {
+      font-size: 5rem;
+      width: 5rem;
+      height: 5rem;
+      color: white;
+      margin-bottom: 1rem;
+      animation: float 3s ease-in-out infinite;
+
+      @include mobile {
+        font-size: 3.5rem;
+        width: 3.5rem;
+        height: 3.5rem;
+      }
+    }
+
+    .hero-title {
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: white;
+      margin: 0 0 1rem 0;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+
+      @include mobile {
+        font-size: 2.5rem;
+      }
+    }
+
+    .hero-subtitle {
+      font-size: 1.4rem;
+      color: rgba(255, 255, 255, 0.95);
+      margin: 0;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+
+      @include mobile {
+        font-size: 1.1rem;
+      }
+    }
+  }
+}
+
+// Contact Info Cards
+.contact-info-section {
+  padding: 4rem 0;
+  background: var(--bg-primary);
+  margin-top: -2rem;
+  position: relative;
+  z-index: 3;
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding: 0 1rem;
+    }
+  }
+
+  .info-card {
+    background: var(--card-bg);
+    padding: 2.5rem 2rem;
+    border-radius: $border-radius-xl;
+    text-align: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    border: 2px solid transparent;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    text-decoration: none;
+    display: block;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, $primary-color, #2196f3);
+      transform: scaleX(0);
+      transition: transform 0.4s ease;
+    }
+
+    &:not(.no-link) {
+      cursor: pointer;
+
+      &:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 12px 32px rgba(76, 175, 80, 0.2);
+        border-color: rgba(76, 175, 80, 0.3);
+
+        &::before {
+          transform: scaleX(1);
+        }
+
+        .info-icon {
+          background: linear-gradient(135deg, $primary-color, #2196f3);
+          color: white;
+          transform: scale(1.1) rotate(5deg);
+        }
+      }
+    }
+
+    &.no-link {
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      }
+    }
+
+    .info-icon {
+      font-size: 3rem;
+      width: 4rem;
+      height: 4rem;
+      color: $primary-color;
+      background: rgba(76, 175, 80, 0.1);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      transition: all 0.4s ease;
+    }
+
+    h3 {
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 0.5rem 0;
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin: 0;
+      direction: ltr;
+    }
+  }
+}
+
+// Form Section
+.form-section {
+  padding: 4rem 0 6rem;
+  background: var(--bg-secondary);
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 3rem;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 2rem;
+
+    @include mobile {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+      padding: 0 1rem;
+    }
+  }
+
+  // Form Card
+  .form-card {
+    background: var(--card-bg);
+    border-radius: $border-radius-xl;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: rgba(76, 175, 80, 0.2);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+    }
+
+    mat-card-header {
+      padding: 2.5rem 2rem 1.5rem;
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.08), rgba(33, 150, 243, 0.08));
+      border-radius: $border-radius-xl $border-radius-xl 0 0;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: relative;
+
+      &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 2rem;
+        right: 2rem;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, $primary-color, transparent);
+        opacity: 0.3;
+      }
+
+      .header-icon {
+        font-size: 2.5rem;
+        width: 2.5rem;
+        height: 2.5rem;
+        color: $primary-color;
+      }
+
+      mat-card-title {
+        font-size: 1.8rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+
+      mat-card-subtitle {
+        font-size: 1rem;
+        color: var(--text-secondary);
+        margin-top: 0.5rem;
+      }
+    }
+
+    mat-card-content {
+      padding: 2.5rem;
+
+      @include mobile {
+        padding: 1.5rem;
+      }
+    }
+
+    // Success Message
+    .success-message {
+      background: linear-gradient(135deg, rgba(76, 175, 80, 0.1), rgba(139, 195, 74, 0.1));
+      border: 2px solid rgba(76, 175, 80, 0.3);
+      border-radius: $border-radius-lg;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      animation: slideDown 0.4s ease;
+
+      mat-icon {
+        color: $primary-color;
+        font-size: 2rem;
+        width: 2rem;
+        height: 2rem;
+      }
+
+      p {
+        margin: 0;
+        color: var(--text-primary);
+        font-weight: 500;
+      }
+    }
+
+    // Form Fields
+    form {
+      mat-form-field {
+        width: 100%;
+        margin-bottom: 1.2rem;
+
+        &.full-width {
+          width: 100%;
+        }
+
+        ::ng-deep {
+          .mat-mdc-form-field-focus-overlay {
+            background-color: rgba(76, 175, 80, 0.05);
+          }
+
+          .mat-mdc-text-field-wrapper {
+            transition: all 0.3s ease;
+
+            &:hover {
+              .mat-mdc-form-field-focus-overlay {
+                opacity: 1;
+              }
+            }
+          }
+
+          .mat-mdc-form-field-flex {
+            transition: all 0.3s ease;
+          }
+
+          &.mat-focused {
+            .mat-mdc-form-field-flex {
+              box-shadow: 0 4px 12px rgba(76, 175, 80, 0.15);
+            }
+          }
+        }
+      }
+
+      .form-actions {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 2rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(0, 0, 0, 0.08);
+
+        .submit-btn {
+          padding: 1rem 3.5rem;
+          font-size: 1.15rem;
+          font-weight: 600;
+          border-radius: $border-radius-lg;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          transition: all 0.3s ease;
+          position: relative;
+          overflow: hidden;
+
+          &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+          }
+
+          &:not(:disabled):hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(76, 175, 80, 0.35);
+
+            &::before {
+              opacity: 1;
+            }
+          }
+
+          &:not(:disabled):active {
+            transform: translateY(-1px);
+            box-shadow: 0 5px 15px rgba(76, 175, 80, 0.3);
+          }
+
+          mat-spinner {
+            margin-left: 0.5rem;
+          }
+        }
+      }
+    }
+  }
+
+  // Sidebar
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  // Map Card
+  .map-card {
+    background: var(--card-bg);
+    border-radius: $border-radius-xl;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: rgba(76, 175, 80, 0.2);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    mat-card-header {
+      padding: 1.5rem 1.5rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+
+      .header-icon {
+        font-size: 2rem;
+        width: 2rem;
+        height: 2rem;
+        color: $primary-color;
+      }
+
+      mat-card-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+    }
+
+    mat-card-content {
+      padding: 0 1.5rem 1.5rem;
+
+      .map-container {
+        border-radius: $border-radius-lg;
+        overflow: hidden;
+        border: 2px solid rgba(76, 175, 80, 0.1);
+        
+        iframe {
+          display: block;
+        }
+      }
+    }
+  }
+
+  // Social Media Card
+  .social-card {
+    background: var(--card-bg);
+    border-radius: $border-radius-xl;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: rgba(76, 175, 80, 0.2);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+    }
+
+    mat-card-header {
+      padding: 1.5rem 1.5rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+
+      .header-icon {
+        font-size: 2rem;
+        width: 2rem;
+        height: 2rem;
+        color: $primary-color;
+      }
+
+      mat-card-title {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--text-primary);
+      }
+    }
+
+    mat-card-content {
+      padding: 0 1.5rem 1.5rem;
+
+      .social-links {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+
+        .social-link {
+          display: flex;
+          align-items: center;
+          gap: 1rem;
+          padding: 1.2rem 1.5rem;
+          background: rgba(76, 175, 80, 0.05);
+          border: 2px solid transparent;
+          border-radius: $border-radius-lg;
+          text-decoration: none;
+          transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+          color: var(--text-primary);
+          position: relative;
+          overflow: hidden;
+
+          &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: var(--social-color);
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            z-index: -1;
+          }
+
+          &:hover {
+            border-color: var(--social-color);
+            transform: translateX(-8px) scale(1.02);
+            color: white;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+
+            &::before {
+              transform: translateX(0);
+            }
+
+            mat-icon {
+              color: white;
+              transform: scale(1.3) rotate(10deg);
+            }
+          }
+
+          mat-icon {
+            font-size: 1.8rem;
+            width: 1.8rem;
+            height: 1.8rem;
+            color: var(--social-color);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            svg {
+              width: 1.8rem;
+              height: 1.8rem;
+            }
+          }
+
+          span {
+            font-weight: 500;
+            font-size: 1.05rem;
+          }
+        }
+      }
+    }
+  }
+
+  // FAQ Card
+  .faq-card {
+    background: linear-gradient(135deg, rgba(255, 111, 0, 0.08), rgba(255, 152, 0, 0.08));
+    border-radius: $border-radius-xl;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    border: 2px solid transparent;
+    padding: 2.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: rgba(255, 111, 0, 0.3);
+      box-shadow: 0 10px 28px rgba(255, 111, 0, 0.15);
+      transform: translateY(-5px);
+
+      .faq-icon {
+        background: linear-gradient(135deg, #ff6f00, #ff9800);
+        color: white;
+        transform: scale(1.1) rotate(10deg);
+      }
+    }
+
+    .faq-icon {
+      font-size: 3.5rem;
+      width: 3.5rem;
+      height: 3.5rem;
+      color: $secondary;
+      margin: 0 auto 1.5rem;
+      transition: all 0.4s ease;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 0 0 1rem 0;
+    }
+
+    p {
+      font-size: 1.05rem;
+      color: var(--text-secondary);
+      margin: 0 0 2rem 0;
+      line-height: 1.6;
+    }
+
+    button {
+      padding: 0.8rem 2rem;
+      font-weight: 600;
+      border-radius: $border-radius-lg;
+
+      mat-icon {
+        margin-left: 0.5rem;
+      }
+
+      &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(255, 111, 0, 0.3);
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes bgMove {
+  0%, 100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(20px, 20px);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+}

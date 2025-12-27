@@ -1,0 +1,191 @@
+<div class="contact-page">
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <mat-icon class="hero-icon">contact_support</mat-icon>
+      <h1 class="hero-title">تواصل معنا</h1>
+      <p class="hero-subtitle">نحن هنا للإجابة على استفساراتك ومساعدتك</p>
+    </div>
+  </section>
+
+  <!-- Contact Info Cards -->
+  <section class="contact-info-section">
+    <div class="container">
+      <div class="info-grid">
+        <a *ngFor="let info of contactInfo" 
+           [href]="info.link || 'javascript:void(0)'" 
+           class="info-card"
+           [class.no-link]="!info.link">
+          <mat-icon class="info-icon">{{ info.icon }}</mat-icon>
+          <h3>{{ info.title }}</h3>
+          <p>{{ info.value }}</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form & Map -->
+  <section class="form-section">
+    <div class="container">
+      <div class="form-grid">
+        <!-- Contact Form -->
+        <mat-card class="form-card">
+          <mat-card-header>
+            <mat-icon class="header-icon">send</mat-icon>
+            <mat-card-title>أرسل لنا رسالة</mat-card-title>
+            <mat-card-subtitle>سنرد عليك في أقرب وقت ممكن</mat-card-subtitle>
+          </mat-card-header>
+
+          <mat-card-content>
+            <!-- Success Message -->
+            <div class="success-message" *ngIf="submitted">
+              <mat-icon>check_circle</mat-icon>
+              <p>تم إرسال رسالتك بنجاح! سنتواصل معك قريباً</p>
+            </div>
+
+            <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
+              <!-- Name -->
+              <mat-form-field appearance="outline">
+                <mat-label>الاسم الكامل</mat-label>
+                <input matInput formControlName="name" placeholder="أدخل اسمك الكامل">
+                <mat-icon matPrefix>person</mat-icon>
+                <mat-error *ngIf="contactForm.get('name')?.invalid">
+                  {{ getErrorMessage('name') }}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Email -->
+              <mat-form-field appearance="outline">
+                <mat-label>البريد الإلكتروني</mat-label>
+                <input matInput formControlName="email" type="email" placeholder="example@email.com">
+                <mat-icon matPrefix>email</mat-icon>
+                <mat-error *ngIf="contactForm.get('email')?.invalid">
+                  {{ getErrorMessage('email') }}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Phone -->
+              <mat-form-field appearance="outline">
+                <mat-label>رقم الهاتف</mat-label>
+                <input matInput formControlName="phone" placeholder="07XXXXXXXX">
+                <mat-icon matPrefix>phone</mat-icon>
+                <mat-error *ngIf="contactForm.get('phone')?.invalid">
+                  {{ getErrorMessage('phone') }}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Subject -->
+              <mat-form-field appearance="outline">
+                <mat-label>الموضوع</mat-label>
+                <mat-select formControlName="subject">
+                  <mat-option value="general">استفسار عام</mat-option>
+                  <mat-option value="technical">مشكلة تقنية</mat-option>
+                  <mat-option value="partnership">شراكة</mat-option>
+                  <mat-option value="complaint">شكوى</mat-option>
+                  <mat-option value="suggestion">اقتراح</mat-option>
+                </mat-select>
+                <mat-icon matPrefix>category</mat-icon>
+                <mat-error *ngIf="contactForm.get('subject')?.invalid">
+                  {{ getErrorMessage('subject') }}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Message -->
+              <mat-form-field appearance="outline" class="full-width">
+                <mat-label>الرسالة</mat-label>
+                <textarea matInput 
+                          formControlName="message" 
+                          rows="6"
+                          placeholder="اكتب رسالتك هنا..."></textarea>
+                <mat-icon matPrefix>message</mat-icon>
+                <mat-error *ngIf="contactForm.get('message')?.invalid">
+                  {{ getErrorMessage('message') }}
+                </mat-error>
+              </mat-form-field>
+
+              <!-- Submit Button -->
+              <div class="form-actions">
+                <button mat-raised-button 
+                        color="primary" 
+                        type="submit"
+                        [disabled]="contactForm.invalid || isSubmitting"
+                        class="submit-btn">
+                  <mat-icon *ngIf="!isSubmitting">send</mat-icon>
+                  <mat-spinner *ngIf="isSubmitting" diameter="20"></mat-spinner>
+                  <span>{{ isSubmitting ? 'جاري الإرسال...' : 'إرسال الرسالة' }}</span>
+                </button>
+              </div>
+            </form>
+          </mat-card-content>
+        </mat-card>
+
+        <!-- Map & Social Media -->
+        <div class="sidebar">
+          <!-- Map Card -->
+          <mat-card class="map-card">
+            <mat-card-header>
+              <mat-icon class="header-icon">map</mat-icon>
+              <mat-card-title>موقعنا</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="map-container">
+                <iframe 
+                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3384.5346766729976!2d35.91058431516616!3d31.963158581247646!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x151ca11b0d86a805%3A0x7fe0f5e1f0e9b5f0!2sAmman%2C%20Jordan!5e0!3m2!1sen!2s!4v1635000000000!5m2!1sen!2s"
+                  width="100%"
+                  height="250"
+                  style="border:0;"
+                  allowfullscreen=""
+                  loading="lazy">
+                </iframe>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- Social Media Card -->
+          <mat-card class="social-card">
+            <mat-card-header>
+              <mat-icon class="header-icon">share</mat-icon>
+              <mat-card-title>تابعنا على</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <div class="social-links">
+                <a href="https://www.facebook.com" target="_blank" class="social-link" style="--social-color: #1877F2">
+                  <mat-icon>facebook</mat-icon>
+                  <span>Facebook</span>
+                </a>
+                <a href="https://www.twitter.com" target="_blank" class="social-link" style="--social-color: #1DA1F2">
+                  <mat-icon svgIcon="twitter">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                  </mat-icon>
+                  <span>Twitter (X)</span>
+                </a>
+                <a href="https://www.instagram.com" target="_blank" class="social-link" style="--social-color: #E4405F">
+                  <mat-icon>camera_alt</mat-icon>
+                  <span>Instagram</span>
+                </a>
+                <a href="https://www.linkedin.com" target="_blank" class="social-link" style="--social-color: #0A66C2">
+                  <mat-icon>business</mat-icon>
+                  <span>LinkedIn</span>
+                </a>
+              </div>
+            </mat-card-content>
+          </mat-card>
+
+          <!-- FAQ Link Card -->
+          <mat-card class="faq-card">
+            <mat-icon class="faq-icon">help</mat-icon>
+            <h3>الأسئلة الشائعة</h3>
+            <p>هل لديك سؤال؟ تحقق من صفحة الأسئلة الشائعة</p>
+            <button mat-raised-button color="accent">
+              <mat-icon>arrow_forward</mat-icon>
+              اذهب للأسئلة الشائعة
+            </button>
+          </mat-card>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>

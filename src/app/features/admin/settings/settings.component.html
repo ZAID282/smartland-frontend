@@ -1,0 +1,48 @@
+<div class="settings-container">
+  <div class="page-header">
+    <div>
+      <h1>{{ 'ADMIN.SYSTEM_SETTINGS' | translate }}</h1>
+      <p>{{ 'ADMIN.SETTINGS_SUBTITLE' | translate }}</p>
+    </div>
+  </div>
+
+  <form [formGroup]="settingsForm" (ngSubmit)="saveSettings()">
+    <mat-card class="settings-card">
+      <mat-card-header>
+        <mat-card-title>{{ 'ADMIN.GENERAL_SETTINGS' | translate }}</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ADMIN.SITE_NAME' | translate }}</mat-label>
+          <input matInput formControlName="siteName">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>{{ 'ADMIN.SITE_EMAIL' | translate }}</mat-label>
+          <input matInput type="email" formControlName="siteEmail">
+        </mat-form-field>
+
+        <div class="settings-toggles">
+          <mat-slide-toggle formControlName="maintenanceMode" color="warn">
+            {{ 'ADMIN.MAINTENANCE_MODE' | translate }}
+          </mat-slide-toggle>
+
+          <mat-slide-toggle formControlName="allowRegistration" color="primary">
+            {{ 'ADMIN.ALLOW_REGISTRATION' | translate }}
+          </mat-slide-toggle>
+
+          <mat-slide-toggle formControlName="requireEmailVerification" color="primary">
+            {{ 'ADMIN.REQUIRE_EMAIL_VERIFICATION' | translate }}
+          </mat-slide-toggle>
+        </div>
+      </mat-card-content>
+    </mat-card>
+
+    <div class="form-actions">
+      <button mat-raised-button color="primary" type="submit">
+        <mat-icon>save</mat-icon>
+        {{ 'COMMON.SAVE' | translate }}
+      </button>
+    </div>
+  </form>
+</div>

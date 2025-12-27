@@ -1,0 +1,126 @@
+@import 'src/assets/styles/variables';
+@import 'src/assets/styles/mixins';
+
+.requests-container {
+  padding: $spacing-lg;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  @include mobile {
+    padding: $spacing-md;
+  }
+}
+
+.page-header {
+  margin-bottom: $spacing-xl;
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: $spacing-xs;
+    color: $text-primary;
+  }
+
+  p {
+    color: $text-secondary;
+    margin: 0;
+  }
+}
+
+.filter-chips {
+  margin-bottom: $spacing-xl;
+
+  mat-chip-set {
+    display: flex;
+    flex-wrap: wrap;
+    gap: $spacing-sm;
+  }
+
+  mat-chip {
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+
+    .count {
+      margin-left: $spacing-xs;
+      font-weight: 600;
+    }
+  }
+}
+
+.table-card {
+  overflow: hidden;
+
+  .table-container {
+    overflow-x: auto;
+    @include custom-scrollbar;
+  }
+
+  .requests-table {
+    width: 100%;
+    min-width: 1200px;
+
+    th {
+      font-weight: 600;
+      color: $text-primary;
+      background-color: $background;
+    }
+
+    .farmer-cell {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+
+      mat-icon {
+        color: $primary;
+      }
+
+      div {
+        display: flex;
+        flex-direction: column;
+        gap: $spacing-xs;
+
+        .farmer-name {
+          font-weight: 600;
+          color: $text-primary;
+        }
+
+        .farmer-email {
+          font-size: 0.875rem;
+          color: $text-secondary;
+        }
+      }
+    }
+
+    .land-cell {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+
+      img {
+        width: 50px;
+        height: 50px;
+        object-fit: cover;
+        border-radius: $border-radius;
+      }
+
+      span {
+        @include text-ellipsis(2);
+      }
+    }
+
+    .price {
+      font-weight: 600;
+      color: $primary;
+    }
+
+    .table-row {
+      cursor: pointer;
+      transition: background-color $transition-base;
+
+      &:hover {
+        background-color: rgba($primary, 0.05);
+      }
+    }
+  }
+}
